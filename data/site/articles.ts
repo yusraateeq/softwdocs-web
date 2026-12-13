@@ -1348,9 +1348,8 @@ function slugifyHeading(heading: string): string {
     .replace(/^-|-$/g, "");
 }
 
-export const ARTICLE_PAGES: SeoPage[] = inputs.map((input, index) => {
-  const publishedAt = input.publishedAt ?? "2026-11-10";
-  const day = String(10 + (index % 18)).padStart(2, "0");
+export const ARTICLE_PAGES: SeoPage[] = inputs.map((input) => {
+  const publishedAt = input.publishedAt;
   return definePage({
     path: `/insights/${input.category}/${input.slug}/`,
     category: "insight",
@@ -1362,11 +1361,10 @@ export const ARTICLE_PAGES: SeoPage[] = inputs.map((input, index) => {
     blocks: input.blocks,
     faqs: input.faqs,
     related: input.related,
-    publishedAt,
-    updatedAt: `2026-11-${day}`,
+    ...(publishedAt ? { publishedAt } : {}),
     article: {
       category: input.category,
-      publishedAt,
+      ...(publishedAt ? { publishedAt } : {}),
       sectionSlugs: input.blocks.map((block) => slugifyHeading(block.heading)),
     },
   });

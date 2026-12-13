@@ -32,7 +32,7 @@ export function Insights() {
                 THINKING ABOUT WHAT&apos;S NEXT
               </span>
             </div>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.4rem,5.4vw,5.1rem)] font-bold leading-[0.94] tracking-[-0.035em]">
+            <h2 className="font-display text-[clamp(2rem,4.4vw,3.6rem)] font-bold leading-[0.94] tracking-[-0.03em]">
               <span className="chrome-text">IDEAS WORTH </span>
               <span className="text-[#F5F5F5]">EXPLORING.</span>
             </h2>
@@ -71,7 +71,7 @@ export function Insights() {
                       </span>
                     </div>
 
-                    <h3 className="mt-7 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold leading-[1.05] tracking-tight text-[#F5F5F5] sm:text-4xl">
+                    <h3 className="mt-7 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold leading-[1.05] tracking-tight text-[#F5F5F5] sm:text-3xl">
                       {featuredTopic.title}
                     </h3>
 

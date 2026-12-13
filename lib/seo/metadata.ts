@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { SeoPage } from "@/lib/content/types";
-import { BRAND, SITE_URL } from "@/lib/constants";
+import { BRAND, DEFAULT_SOCIAL_IMAGE, SITE_URL } from "@/lib/constants";
 import { buildKeywords } from "@/lib/seo/keywords";
 
 export function absoluteUrl(path: string): string {
@@ -22,10 +22,15 @@ export function buildPageMetadata(page: SeoPage): Metadata {
       description: page.description,
       siteName: BRAND.name,
       locale: "en_US",
+      images: [
+        page.person
+          ? { url: page.person.image, alt: `${page.person.name} — ${page.person.role}` }
+          : { url: DEFAULT_SOCIAL_IMAGE, width: 1365, height: 768, alt: `${BRAND.name} technology engineering` },
+      ],
       ...(isArticle
         ? {
-            publishedTime: page.publishedAt ?? page.updatedAt,
-            modifiedTime: page.updatedAt,
+            ...(page.publishedAt ? { publishedTime: page.publishedAt } : {}),
+            ...(page.updatedAt ? { modifiedTime: page.updatedAt } : {}),
           }
         : {}),
     },
@@ -33,6 +38,7 @@ export function buildPageMetadata(page: SeoPage): Metadata {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
+      images: [page.person?.image ?? DEFAULT_SOCIAL_IMAGE],
     },
     robots: {
       index: page.published,

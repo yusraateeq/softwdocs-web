@@ -26,12 +26,12 @@ export function Button({
   ariaLabel,
 }: ButtonProps) {
   const baseStyles =
-    "cta-button group relative inline-flex items-center justify-center gap-2.5 overflow-hidden font-[family-name:var(--font-space-grotesk)] font-semibold tracking-[0.06em] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]";
+    "cta-button group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg font-[family-name:var(--font-space-grotesk)] font-semibold tracking-[0.01em] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-white";
 
   const variantStyles = {
-    primary: `cta-button--primary crimson-gloss-surface specular-sweep rounded-sm px-6 py-3.5 text-sm text-white border border-[#FF7A82]/45 hover:border-white/70 hover:shadow-[0_18px_40px_-16px_rgba(255,23,36,0.55)]`,
-    secondary: `cta-button--secondary specular-sweep rounded-sm px-6 py-3.5 text-sm text-[#F5F5F5] bg-[#0C0C0C]/70 border border-[rgba(197,197,197,0.28)] hover:border-white/50 hover:text-white`,
-    ghost: "px-1 py-1 text-sm text-[#C5C5C5] hover:text-white",
+    primary: `cta-button--primary rounded-lg border border-crimson px-6 py-3.5 text-sm text-white shadow-sm hover:shadow-md`,
+    secondary: `cta-button--secondary rounded-lg border border-chrome/30 bg-deep px-6 py-3.5 text-sm text-chrome hover:border-crimson/50 hover:text-crimson`,
+    ghost: "px-1 py-1 text-sm text-silver hover:text-chrome",
   }[variant];
 
   const content = (

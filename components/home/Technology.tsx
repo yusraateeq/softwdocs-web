@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDownUp, BrainCircuit, Boxes, Braces, Cloud, Database, Network } from "lucide-react";
 import { TECHNOLOGY_ECOSYSTEM } from "@/data/services";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { useInquiry } from "@/components/animations/MotionProvider";
+
+const LAYER_ICONS = [Braces, Network, BrainCircuit, Cloud, Database] as const;
 
 const RELATIONSHIPS: Record<string, string[]> = {
   frontend: ["backend", "ai-intelligence"],
@@ -14,206 +18,156 @@ const RELATIONSHIPS: Record<string, string[]> = {
 };
 
 export function Technology() {
-  const [activeId, setActiveId] = useState<string>("ai-intelligence");
-  const activeCategory =
-    TECHNOLOGY_ECOSYSTEM.find((c) => c.id === activeId) ??
-    TECHNOLOGY_ECOSYSTEM[0];
-  const connectedIds = RELATIONSHIPS[activeId] ?? [];
+  const [activeId, setActiveId] = useState("ai-intelligence");
+  const { prefersReducedMotion } = useInquiry();
+  const activeIndex = TECHNOLOGY_ECOSYSTEM.findIndex((layer) => layer.id === activeId);
+  const activeLayer = TECHNOLOGY_ECOSYSTEM[activeIndex] ?? TECHNOLOGY_ECOSYSTEM[0];
+  const ActiveIcon = LAYER_ICONS[activeIndex] ?? Boxes;
+  const connectedLayers = RELATIONSHIPS[activeId] ?? [];
 
   return (
-    <section className="relative border-t border-[rgba(192,192,192,0.16)] bg-[#080808] py-14 sm:py-16 lg:py-20">
-      <div className="w-full px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 border-b border-[rgba(192,192,192,0.16)] pb-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <div className="mb-5 inline-flex items-center gap-3">
-              <span className="crimson-beacon h-2.5 w-2.5 rounded-full" aria-hidden="true" />
-              <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.26em] text-[#C5C5C5]">
-                ENGINEERED WITH THE RIGHT TECHNOLOGY
-              </span>
-            </div>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.3rem,5vw,4.8rem)] font-bold leading-[0.94] tracking-[-0.035em]">
-              <span className="chrome-text block">A STRONG FOUNDATION.</span>
-              <span className="block text-[#F5F5F5]">AN OPEN FUTURE.</span>
-            </h2>
-          </div>
+    <section
+      data-brand-section="technology"
+      className="technology-section relative overflow-hidden border-t border-chrome/15 bg-obsidian py-12 sm:py-16 lg:py-20"
+    >
+      <div aria-hidden="true" className="technology-ambient pointer-events-none absolute" />
 
-          <p className="text-sm leading-relaxed text-[#A1A1A1] sm:text-base lg:col-span-4">
-            Inspect how our core technology layers interconnect across user
-            interfaces, intelligent orchestration, cloud topology, and data
-            persistence.
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="mb-8 flex items-center justify-between gap-4 border-b border-chrome/15 pb-4 sm:mb-10" data-technology-intro>
+          <div className="inline-flex items-center gap-3">
+            <span className="crimson-beacon h-2.5 w-2.5 rounded-full" aria-hidden="true" />
+            <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.22em] text-silver">
+              Engineered with the right technology
+            </span>
+          </div>
+          <span className="font-[family-name:var(--font-space-grotesk)] text-[9px] uppercase tracking-[0.16em] text-muted sm:text-[10px]">
+            Modular by design
+          </span>
+        </div>
+
+        <div className="mb-9 grid items-end gap-4 md:grid-cols-[1.05fr_0.75fr] md:gap-10 lg:mb-12" data-technology-intro>
+          <h2 className="max-w-[17ch] font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-chrome">
+            A strong foundation. <span className="crimson-gloss-text">An open future.</span>
+          </h2>
+          <p className="max-w-lg text-sm leading-6 text-body sm:text-base sm:leading-7">
+            The right tools work better together. Explore the layers behind systems built to grow with your business.
           </p>
         </div>
 
-        {/* Interactive System Relationship Environment */}
-        <ScrollReveal variant="clip" className="mt-14">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Interactive Node Topology (Left 7 Cols) */}
-            <div className="obsidian-panel ambient-chrome-sweep relative overflow-hidden p-6 sm:p-10 lg:col-span-7">
-              <div
-                aria-hidden="true"
-                className="engineering-grid pointer-events-none absolute inset-0 opacity-60"
-              />
-
-              {/* Animated Background Conduit Vectors */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 600 420"
-                className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
-                fill="none"
-              >
-                <motion.path
-                  d="M 150 90 L 300 210 L 450 90 M 150 330 L 300 210 L 450 330"
-                  stroke="url(#techSignalGrad)"
-                  strokeWidth="1.5"
-                  strokeDasharray="8 8"
-                  animate={{ strokeDashoffset: [0, -32] }}
-                  transition={{ duration: 2.8, repeat: Infinity, ease: "linear" }}
-                />
-                <defs>
-                  <linearGradient id="techSignalGrad" x1="0" y1="0" x2="600" y2="420">
-                    <stop offset="0%" stopColor="#F5F5F5" stopOpacity="0.45" />
-                    <stop offset="50%" stopColor="#FF1724" stopOpacity="0.9" />
-                    <stop offset="100%" stopColor="#F5F5F5" stopOpacity="0.45" />
-                  </linearGradient>
-                </defs>
-              </svg>
-
-              <div className="relative z-10 flex items-center justify-between border-b border-[rgba(192,192,192,0.16)] pb-4">
-                <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C5C5C5]">
-                  SYSTEM TOPOLOGY {"//"} SELECT LAYER
-                </span>
-                <span className="crimson-gloss-text font-[family-name:var(--font-space-grotesk)] text-[11px] font-bold uppercase tracking-[0.18em]">
-                  {connectedIds.length} Connected Layers
+        <ScrollReveal variant="rise">
+          <div className="technology-blueprint grid overflow-hidden rounded-2xl border border-chrome/15 bg-[#0c0e11]/90 lg:grid-cols-[0.92fr_1.08fr]">
+            <div className="technology-stack relative p-5 sm:p-7 lg:p-8">
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <div>
+                  <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.18em] text-silver">System architecture</p>
+                  <p className="mt-1 text-xs text-muted">Select a layer to inspect</p>
+                </div>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-chrome/15 bg-white/[0.03] text-crimson-bright">
+                  <Boxes className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                 </span>
               </div>
 
-              {/* 5 Interconnected Architectural Nodes */}
-              <div className="relative z-10 mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {TECHNOLOGY_ECOSYSTEM.map((cat, idx) => {
-                  const isSelected = cat.id === activeId;
-                  const isConnected = connectedIds.includes(cat.id);
+              <div className="relative space-y-2.5">
+                <span aria-hidden="true" className="technology-stack-connector absolute bottom-7 left-[1.2rem] top-7 w-px" />
+                {TECHNOLOGY_ECOSYSTEM.map((layer, index) => {
+                  const Icon = LAYER_ICONS[index] ?? Boxes;
+                  const isActive = layer.id === activeId;
+                  const isConnected = connectedLayers.includes(layer.id);
 
                   return (
                     <button
-                      key={cat.id}
+                      key={layer.id}
                       type="button"
-                      onClick={() => setActiveId(cat.id)}
-                      className={`specular-sweep group relative flex flex-col justify-between border p-5 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724] ${
-                        idx === 2 ? "sm:col-span-2" : ""
-                      } ${
-                        isSelected
-                          ? "border-[#FF1724]/70 bg-gradient-to-br from-[#23080B] via-[#130708] to-[#0A0A0A] shadow-[0_14px_34px_-14px_rgba(255,23,36,0.75)]"
-                          : isConnected
-                          ? "border-[rgba(245,245,245,0.44)] bg-[#141414]/95"
-                          : "border-[rgba(192,192,192,0.14)] bg-[#0A0A0A]/90 opacity-75 hover:opacity-100"
-                      }`}
+                      onClick={() => setActiveId(layer.id)}
+                      aria-pressed={isActive}
+                      className={`technology-layer group relative z-10 flex min-h-[62px] w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition duration-200 sm:gap-4 sm:px-4 ${isActive ? "technology-layer--active border-crimson/40 bg-[#211014]" : "border-transparent bg-white/[0.025] hover:border-chrome/15 hover:bg-white/[0.045]"}`}
                     >
-                      <div className="flex w-full items-center justify-between">
-                        <span
-                          className={`font-[family-name:var(--font-space-grotesk)] text-xs font-bold tracking-[0.2em] ${
-                            isSelected
-                              ? "crimson-gloss-text"
-                              : isConnected
-                              ? "text-[#F5F5F5]"
-                              : "text-[#666666]"
-                          }`}
-                        >
-                          0{idx + 1}
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${isActive ? "border-crimson/40 bg-crimson/10 text-crimson-bright" : "border-chrome/10 bg-[#111317] text-silver group-hover:text-chrome"}`}>
+                        <Icon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className={`block truncate font-[family-name:var(--font-space-grotesk)] text-xs font-semibold tracking-wide sm:text-sm ${isActive ? "text-chrome" : "text-body"}`}>
+                          {layer.category}
                         </span>
-                        <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-[0.18em] text-[#A1A1A1]">
-                          {isSelected
-                            ? "ACTIVE FOCUS"
-                            : isConnected
-                            ? "INTEROPERATING"
-                            : "LAYER"}
+                        <span className="mt-0.5 block text-[10px] text-muted">
+                          {layer.items.length} technologies
                         </span>
-                      </div>
-
-                      <div className="mt-4 font-[family-name:var(--font-space-grotesk)] text-lg font-bold tracking-tight text-[#F5F5F5]">
-                        {cat.category}
-                      </div>
-
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {cat.items.map((tech) => (
-                          <span
-                            key={tech}
-                            className="border border-[rgba(192,192,192,0.18)] bg-[#080808] px-2.5 py-1 text-[11px] text-[#C5C5C5]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                      </span>
+                      <span className={`font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold tracking-[0.12em] ${isActive ? "text-crimson-bright" : isConnected ? "text-silver/70" : "text-muted/60"}`}>
+                        0{index + 1}
+                      </span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Active Layer Specification & Relationship Inspector (Right 5 Cols) */}
-            <div className="obsidian-panel flex flex-col justify-between p-6 sm:p-10 lg:col-span-5">
-              <motion.div
-                key={activeCategory.id}
-                initial={{ opacity: 0, clipPath: "inset(0 0 10% 0)" }}
-                animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-                transition={{ duration: 0.28 }}
-              >
-                <div className="flex items-center justify-between border-b border-[rgba(192,192,192,0.16)] pb-4">
-                  <span className="crimson-gloss-text font-[family-name:var(--font-space-grotesk)] text-xs font-bold uppercase tracking-[0.22em]">
-                    ACTIVE SPECIFICATION
-                  </span>
-                  <span className="font-[family-name:var(--font-space-grotesk)] text-xs text-[#7A7A7A]">
-                    {activeCategory.items.length} Technologies
-                  </span>
-                </div>
+            <div className="technology-spec relative border-t border-chrome/15 p-5 sm:p-7 lg:border-l lg:border-t-0 lg:p-9">
+              <div aria-hidden="true" className="technology-spec-glow pointer-events-none absolute inset-0" />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activeLayer.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: "easeOut" }}
+                  className="relative z-10"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-chrome/15 pb-4">
+                    <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.19em] text-crimson-bright">Layer specification</span>
+                    <span className="text-[10px] uppercase tracking-[0.12em] text-muted">{activeLayer.items.length} components</span>
+                  </div>
 
-                <h3 className="mt-6 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-[#F5F5F5]">
-                  {activeCategory.category}
-                </h3>
-
-                <p className="mt-4 text-base leading-relaxed text-[#C5C5C5]">
-                  {activeCategory.summary}
-                </p>
-
-                <div className="mt-8 space-y-2.5">
-                  {activeCategory.items.map((tech, i) => (
-                    <div
-                      key={tech}
-                      className="specular-sweep flex items-center justify-between border border-[rgba(192,192,192,0.18)] bg-[#090909] px-4 py-3"
-                    >
-                      <span className="font-[family-name:var(--font-space-grotesk)] text-sm font-semibold text-[#F5F5F5]">
-                        {tech}
-                      </span>
-                      <span className="crimson-gloss-text font-[family-name:var(--font-space-grotesk)] text-[11px] font-bold">
-                        0{i + 1}
-                      </span>
+                  <div className="mt-6 flex items-start gap-4">
+                    <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-crimson/25 bg-crimson/[0.08] text-crimson-bright sm:flex">
+                      <ActiveIcon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Selected layer</p>
+                      <h3 className="mt-1 font-display text-2xl font-semibold leading-tight text-chrome sm:text-3xl">{activeLayer.category}</h3>
                     </div>
-                  ))}
-                </div>
-              </motion.div>
+                  </div>
 
-              <div className="mt-8 border-t border-[rgba(192,192,192,0.16)] pt-6">
-                <div className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A1A1A1]">
-                  Direct Architectural Interfaces
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {connectedIds.map((id) => {
-                    const target = TECHNOLOGY_ECOSYSTEM.find(
-                      (item) => item.id === id
-                    );
-                    if (!target) return null;
-                    return (
-                      <button
-                        key={target.id}
-                        type="button"
-                        onClick={() => setActiveId(target.id)}
-                        className="specular-sweep border border-[rgba(245,245,245,0.24)] bg-[#141414] px-3 py-1.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#FF1724]"
-                      >
-                        {target.category}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                  <p className="mt-5 max-w-2xl text-sm leading-6 text-body sm:text-[15px] sm:leading-7">{activeLayer.summary}</p>
+
+                  <div className="mt-7">
+                    <div className="mb-3 flex items-center gap-2">
+                      <span className="h-px w-5 bg-crimson" />
+                      <p className="font-[family-name:var(--font-space-grotesk)] text-[9px] font-semibold uppercase tracking-[0.17em] text-muted">Technology in this layer</p>
+                    </div>
+                    <ul className="grid gap-2 sm:grid-cols-2">
+                      {activeLayer.items.map((technology, index) => (
+                        <li key={technology} className="flex min-h-10 items-center gap-2.5 rounded-lg border border-chrome/10 bg-black/20 px-3 py-2 text-xs text-silver sm:text-[13px]">
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-crimson/80" aria-hidden="true" />
+                          <span>{technology}</span>
+                          <span className="ml-auto font-[family-name:var(--font-space-grotesk)] text-[9px] text-muted">0{index + 1}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-2 border-t border-chrome/15 pt-5">
+                    <span className="mr-1 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+                      <ArrowDownUp className="h-3 w-3 text-crimson" aria-hidden="true" />
+                      Connects with
+                    </span>
+                    {connectedLayers.map((id) => {
+                      const target = TECHNOLOGY_ECOSYSTEM.find((layer) => layer.id === id);
+                      if (!target) return null;
+                      return (
+                        <button
+                          key={target.id}
+                          type="button"
+                          onClick={() => setActiveId(target.id)}
+                          className="rounded-full border border-chrome/15 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.08em] text-silver transition hover:border-crimson/40 hover:text-crimson-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson sm:text-[10px]"
+                        >
+                          {target.category}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </ScrollReveal>

@@ -5,6 +5,13 @@ export interface ProjectAssetSlot {
   height: number;
 }
 
+export interface ProjectVideoSlot {
+  src: string;
+  poster?: string;
+  alt?: string;
+  embed?: boolean;
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -16,6 +23,9 @@ export interface ProjectItem {
   verifiedTechnologies: string[];
   previewVariant: "industrial" | "crm" | "security";
   image?: ProjectAssetSlot;
+  video?: ProjectVideoSlot;
+  /** Live project website. When absent, links fall back to the case study page. */
+  liveUrl?: string;
 }
 
 export const SELECTED_PROJECTS: ProjectItem[] = [
@@ -81,5 +91,93 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "Full-Stack TypeScript",
     ],
     previewVariant: "security",
+  },
+  {
+    id: "baghdadi",
+    index: "04",
+    name: "BAGHDADI",
+    industry: "Food & Hospitality",
+    summary:
+      "Hyderabadi restaurant website with menu, online ordering and reservations.",
+    description:
+      "Engineered a restaurant web experience for a Hyderabadi kitchen, presenting the menu as a structured catalogue alongside online ordering and table reservation flows. The build keeps the brand's heritage-led identity and daily service information easy to browse on any device.",
+    scope: [
+      "Restaurant brand website & digital menu",
+      "Online ordering flow with cart",
+      "Table reservation and visit information",
+    ],
+    verifiedTechnologies: [
+      "Restaurant Web Platform",
+      "Online Ordering Flow",
+      "Responsive Interface Design",
+      "Structured Menu Architecture",
+    ],
+    previewVariant: "industrial",
+  },
+  {
+    id: "al-momin-perfumes",
+    index: "05",
+    name: "AL-MOMIN PERFUMES",
+    industry: "Fragrance & Retail",
+    summary:
+      "Fragrance e-commerce store with delivery, order tracking and policy pages.",
+    description:
+      "Delivered a fragrance storefront for men's and women's perfumes, built around a browsable product catalogue, cart and checkout flow, delivery information and order-tracking support. Content and collections stay editable so new arrivals can be published without a rebuild.",
+    scope: [
+      "Fragrance product catalogue",
+      "Cart, checkout and delivery flow",
+      "Order tracking and policy pages",
+    ],
+    verifiedTechnologies: [
+      "E-commerce Storefront",
+      "Product Catalogue Architecture",
+      "Checkout & Order Workflow",
+      "Responsive Interface Design",
+    ],
+    previewVariant: "crm",
+  },
+  {
+    id: "safi-co",
+    index: "06",
+    name: "SAFI & CO.",
+    industry: "Printing & Corporate Gifting",
+    summary:
+      "Promotional items and printing store with custom gift catalogues.",
+    description:
+      "Built a catalogue-led website for a Karachi printing and corporate gifting business, covering promotional items, awards and souvenirs, gift sets and custom printing services. Product enquiries route into a direct ordering conversation, keeping bespoke specifications easy to discuss.",
+    scope: [
+      "Promotional items & printing catalogue",
+      "Custom gifting and awards storefront",
+      "WhatsApp-led order enquiries",
+    ],
+    verifiedTechnologies: [
+      "Catalogue Web Platform",
+      "Custom Product Enquiries",
+      "Responsive Interface Design",
+      "Structured Content Model",
+    ],
+    previewVariant: "industrial",
+  },
+  {
+    id: "vitamins-store-pk",
+    index: "07",
+    name: "VITAMINS STORE PK",
+    industry: "Health & Wellness Retail",
+    summary:
+      "Online vitamins and supplements store with catalogue, cart and policies.",
+    description:
+      "Engineered an online store for original vitamins and supplements, organised around clearly structured product categories, cart and checkout, shipping information and customer support pages. The catalogue covers supplements, health and wellness, skin care and hair ranges in one browsable storefront.",
+    scope: [
+      "Vitamins & supplements catalogue",
+      "Cart and checkout flow",
+      "Shipping, support and policy pages",
+    ],
+    verifiedTechnologies: [
+      "E-commerce Storefront",
+      "Product Category Architecture",
+      "Checkout & Order Workflow",
+      "Responsive Interface Design",
+    ],
+    previewVariant: "crm",
   },
 ];

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,43 +9,25 @@ import { useInquiry } from "@/components/animations/MotionProvider";
 
 export function WhySoftwDocs() {
   const sectionRef = useRef<HTMLElement>(null);
-  const imageWrapRef = useRef<HTMLDivElement>(null);
   const { prefersReducedMotion } = useInquiry();
 
   useEffect(() => {
     const section = sectionRef.current;
-    const imgWrap = imageWrapRef.current;
-    if (!section || !imgWrap || prefersReducedMotion) return;
+    if (!section || prefersReducedMotion) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        imgWrap,
-        { clipPath: "inset(16% 0% 16% 0%)", scale: 1.08 },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: imgWrap,
-            start: "top 86%",
-            end: "center 42%",
-            scrub: 0.7,
-          },
-        }
-      );
-
-      gsap.fromTo(
         section.querySelectorAll("[data-why-pillar]"),
-        { clipPath: "inset(0 100% 0 0)", opacity: 0.2 },
+        { y: 22, opacity: 0 },
         {
-          clipPath: "inset(0 0% 0 0)",
+          y: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.12,
+          duration: 0.7,
+          stagger: 0.1,
           ease: "power3.out",
-          clearProps: "clipPath,opacity",
+          clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: section.querySelector("[data-why-list]"),
             start: "top 82%",
@@ -61,89 +43,52 @@ export function WhySoftwDocs() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-[rgba(192,192,192,0.16)] bg-[#0A0A0A] py-14 sm:py-16 lg:py-20"
+      data-brand-section="why"
+      className="why-engineering-section relative overflow-hidden border-t border-chrome/15 bg-obsidian py-10 sm:py-12 lg:py-16"
     >
-      <div className="w-full px-5 sm:px-8 lg:px-10">
-        {/* Top Monumental Display Headline */}
-        <div className="mb-16 border-b border-[rgba(192,192,192,0.16)] pb-12">
-          <div className="mb-5 inline-flex items-center gap-3">
-            <span className="crimson-beacon h-2.5 w-2.5 rounded-full" aria-hidden="true" />
-            <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.26em] text-[#C5C5C5]">
-              THE DIFFERENCE IS IN THE ENGINEERING
-            </span>
-          </div>
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="why-engineering-banner ambient-chrome-sweep relative flex min-h-[250px] items-end overflow-hidden rounded-2xl border border-chrome/15 bg-[#090a0c] p-6 sm:min-h-[290px] sm:p-9 lg:min-h-[330px] lg:p-12">
+          <Image
+            src="/images/precision-blades-sculpture.jpg"
+            alt="Precision machined chrome and crimson sculpture"
+            fill
+            sizes="(max-width: 1280px) 100vw, 1200px"
+            className="object-cover object-center"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#08090b]/95 via-[#08090b]/65 to-[#08090b]/15" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#08090b]/70 via-transparent to-transparent" />
 
-          <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.4rem,5.8vw,5.5rem)] font-bold leading-[0.94] tracking-[-0.035em]">
-            <span className="chrome-text block">BUILT ON THINKING.</span>
-            <span className="block text-[#F5F5F5]">
-              DEFINED BY{" "}
-              <span className="crimson-gloss-text">EXECUTION.</span>
-            </span>
-          </h2>
+          <div className="relative z-10 max-w-4xl">
+            <div className="mb-4 inline-flex items-center gap-3">
+              <span className="crimson-beacon h-2.5 w-2.5 rounded-full" aria-hidden="true" />
+              <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.22em] text-silver sm:text-xs">
+                The difference is in the engineering
+              </span>
+            </div>
+            <h2 className="font-display text-[clamp(2.1rem,5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-chrome">
+              Built on thinking.<br />
+              <span className="crimson-gloss-text">Defined by execution.</span>
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-white/75 sm:text-base sm:leading-7">
+              Thoughtful technical decisions, carried through with precision at every layer.
+            </p>
+          </div>
         </div>
 
-        {/* Asymmetric Editorial Spread */}
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
-            <div
-              ref={imageWrapRef}
-              className="ambient-chrome-sweep relative aspect-[4/5] w-full overflow-hidden border border-[rgba(245,245,245,0.24)] bg-[#080808]"
-            >
-              <Image
-                src="/images/precision-blades-sculpture.jpg"
-                alt="Precision machined brushed chrome blades and glossy crimson chamfer representing SoftwDocs engineering craftsmanship"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-85"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                <div className="crimson-gloss-text font-[family-name:var(--font-space-grotesk)] text-[10px] font-bold uppercase tracking-[0.24em]">
-                  MATERIAL DISCIPLINE
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#D0D0D0]">
-                  Every architectural layer—from schema boundaries to user
-                  interaction—is built with deliberate precision.
-                </p>
+        <div className="mt-8 grid gap-x-8 gap-y-0 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6" data-why-list>
+          {WHY_SOFTWDOCS_PILLARS.map((pillar) => (
+            <article key={pillar.index} data-why-pillar className="why-engineering-pillar group border-t border-chrome/20 py-5 sm:py-6 lg:border-t-0 lg:border-l lg:py-2 lg:pl-5 first:lg:border-l-0 first:lg:pl-0">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold tracking-[0.16em] text-crimson-bright">{pillar.index}</span>
+                <span className="h-px flex-1 bg-gradient-to-r from-crimson/35 to-transparent lg:hidden" />
+                <span className="font-[family-name:var(--font-space-grotesk)] text-[8px] font-semibold uppercase tracking-[0.12em] text-muted">{pillar.principleTag}</span>
               </div>
-            </div>
-          </div>
-
-          <div
-            data-why-list
-            className="divide-y divide-[rgba(192,192,192,0.16)] border-t border-b border-[rgba(192,192,192,0.16)] lg:col-span-7"
-          >
-            {WHY_SOFTWDOCS_PILLARS.map((pillar, idx) => (
-              <article
-                key={pillar.index}
-                data-why-pillar
-                className={`specular-sweep py-8 transition-colors duration-300 hover:bg-[#101010]/75 sm:px-6 sm:py-10 ${
-                  idx % 2 === 1 ? "lg:pl-14" : ""
-                }`}
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <div className="flex items-baseline gap-5">
-                    <span className="chrome-text font-[family-name:var(--font-space-grotesk)] text-2xl font-bold sm:text-3xl">
-                      {pillar.index}
-                    </span>
-                    <h3 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-[#F5F5F5] sm:text-3xl">
-                      {pillar.title}
-                    </h3>
-                  </div>
-                  <span className="crimson-gloss-text font-[family-name:var(--font-space-grotesk)] text-[10px] font-bold uppercase tracking-[0.22em]">
-                    {pillar.principleTag}
-                  </span>
-                </div>
-
-                <p className="mt-3 pl-0 text-base leading-relaxed text-[#A1A1A1] sm:pl-12 sm:text-lg">
-                  {pillar.description}
-                </p>
-              </article>
-            ))}
-          </div>
+              <h3 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-sm font-bold leading-snug text-chrome transition-colors group-hover:text-crimson-bright sm:text-base">
+                {pillar.title}
+              </h3>
+              <p className="mt-2 text-xs leading-5 text-body sm:text-[13px]">{pillar.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

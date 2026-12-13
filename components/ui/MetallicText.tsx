@@ -13,9 +13,7 @@ export function MetallicText({
 }: MetallicTextProps) {
   return (
     <span
-      className={`${
-        variant === "crimson" ? "crimson-gloss-text" : "chrome-text"
-      } ${className}`}
+      className={`${variant === "crimson" ? "crimson-gloss-text" : "chrome-text"} ${className}`}
     >
       {children}
     </span>

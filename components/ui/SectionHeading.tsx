@@ -23,10 +23,10 @@ export function SectionHeading({
     <div className={`flex flex-col ${alignClasses} ${className}`}>
       <div className="mb-5 inline-flex items-center gap-3">
         <span
-          className="h-2 w-2 bg-[#FF1724] shadow-[0_0_12px_rgba(255,23,36,0.75)]"
+          className="h-2 w-2 bg-crimson shadow-[0_0_12px_rgba(255,23,36,0.75)]"
           aria-hidden="true"
         />
-        <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.24em] text-[#C5C5C5]">
+        <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.24em] text-silver">
           {eyebrow}
         </span>
       </div>
@@ -34,11 +34,11 @@ export function SectionHeading({
       <TextReveal
         as="h2"
         lines={lines}
-        className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold leading-[1.03] tracking-[-0.03em] sm:text-4xl lg:text-5xl xl:text-[3.5rem]"
+        className="font-display text-2xl font-bold leading-[1.04] tracking-[-0.015em] sm:text-3xl lg:text-4xl xl:text-[3rem]"
       />
 
       {description && (
-        <p className="mt-6 text-base leading-relaxed text-[#A1A1A1] sm:text-lg">
+        <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">
           {description}
         </p>
       )}

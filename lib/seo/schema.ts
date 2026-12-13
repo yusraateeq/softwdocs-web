@@ -75,8 +75,8 @@ function articleSchema(page: SeoPage) {
     "@type": "Article",
     headline: page.h1,
     description: page.description,
-    datePublished: page.publishedAt ?? page.updatedAt,
-    dateModified: page.updatedAt,
+    ...(page.publishedAt ? { datePublished: page.publishedAt } : {}),
+    ...(page.updatedAt ? { dateModified: page.updatedAt } : {}),
     mainEntityOfPage: absoluteUrl(page.path),
     author: { "@type": "Organization", name: BRAND.name },
     publisher: {
@@ -157,6 +157,9 @@ export function pageSchemas(page: SeoPage): object[] {
     for (const member of page.team) {
       schemas.push({ "@context": "https://schema.org", ...teamPersonSchema(page, member) });
     }
+  }
+  if (page.person) {
+    schemas.push({ "@context": "https://schema.org", ...teamPersonSchema(page, page.person) });
   }
 
   return schemas;

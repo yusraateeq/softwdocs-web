@@ -382,17 +382,17 @@ export function HeroCanvas3D() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="home-hero-canvas pointer-events-none absolute inset-0 overflow-hidden"
     >
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-80"
+        className="home-hero-fallback absolute inset-0 bg-cover bg-center opacity-30"
         style={{
           backgroundImage: "url('/images/crimson-chrome-monolith.jpg')",
         }}
       />
       <div
         ref={containerRef}
-        className="absolute inset-0 bg-[#080808] opacity-0 transition-opacity duration-500"
+        className="home-hero-webgl absolute inset-0 opacity-0 transition-opacity duration-700"
       />
     </div>
   );

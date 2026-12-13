@@ -18,18 +18,19 @@ import { Button } from "@/components/ui/Button";
 import { useInquiry } from "@/components/animations/MotionProvider";
 import { BRAND, NAV_LINKS } from "@/lib/constants";
 import { EXPERTISE_ITEMS } from "@/data/services";
-import { SELECTED_PROJECTS } from "@/data/projects";
+import { SELECTED_PROJECTS, type ProjectItem } from "@/data/projects";
 
 const SCROLL_THRESHOLD = 20;
 
 /** Maps every route family to its real, crawlable navigation page. */
 const ROUTE_SECTIONS: Array<{ pattern: RegExp; href: string }> = [
-  { pattern: /^\/about\/our-team\/?$/, href: "/about/our-team/" },
+  { pattern: /^\/about\/our-team(?:\/|$)/, href: "/about/our-team/" },
   { pattern: /^\/about(?:\/|$)/, href: "/about/" },
   { pattern: /^\/services(?:\/|$)/, href: "/services/" },
   { pattern: /^\/industries(?:\/|$)/, href: "/industries/" },
   { pattern: /^\/locations(?:\/|$)/, href: "/locations/" },
   { pattern: /^\/work(?:\/|$)/, href: "/work/" },
+  { pattern: /^\/projects(?:\/|$)/, href: "/projects/" },
   { pattern: /^\/insights(?:\/|$)/, href: "/insights/" },
   { pattern: /^\/contact(?:\/|$)/, href: "/contact/" },
 ];
@@ -69,7 +70,11 @@ function RouteScrollSync({
   return null;
 }
 
-export function Navbar() {
+export function Navbar({
+  projects = SELECTED_PROJECTS,
+}: {
+  projects?: ProjectItem[];
+}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [routePath, setRoutePath] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -222,7 +227,7 @@ export function Navbar() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center">
         <a
           href="#main-content"
-          className="sr-only pointer-events-auto focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-[#FF1724] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#F5F5F5]"
+          className="sr-only pointer-events-auto focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-[#FF1724] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-chrome"
         >
           Skip to main content
         </a>
@@ -240,7 +245,7 @@ export function Navbar() {
           <Link
             href="/"
             aria-label="SoftwDocs Home"
-            className="relative z-10 flex h-11 w-20 shrink-0 items-center justify-start overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724] focus-visible:ring-offset-4 focus-visible:ring-offset-black sm:h-12 sm:w-24"
+            className="relative z-10 flex h-11 w-20 shrink-0 items-center justify-start overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-4 focus-visible:ring-offset-black sm:h-12 sm:w-24"
           >
             <Image
               src={BRAND.logoPath}
@@ -272,15 +277,15 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative inline-flex items-center gap-2 rounded-sm px-3 py-2 text-[13px] font-medium tracking-[0.03em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724] xl:px-3.5 xl:text-[14px] ${
+                    className={`relative inline-flex items-center gap-2 rounded-sm px-3 py-2 text-[13px] font-medium tracking-[0.03em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson xl:px-3.5 xl:text-[14px] ${
                       hasMega ? "pr-7" : ""
-                    } ${isActive ? "text-white" : "text-[#A1A1A1] hover:text-white"}`}
+                    } ${isActive ? "text-white" : "text-muted hover:text-white"}`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 -z-10 rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm border border-white/10 bg-gradient-to-b from-[#1C1C1C] to-[#0F0F0F]"
+                        className="absolute inset-0 -z-10 rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm border border-gold/25 bg-gradient-to-b from-[#1B1714] to-[#0E0C0A]"
                       />
                     )}
                     <span>{item.label}</span>
@@ -288,7 +293,7 @@ export function Navbar() {
                       <motion.span
                         layoutId="nav-active-underline"
                         transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#FF1724] xl:left-3.5 xl:right-3.5"
+                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-gold xl:left-3.5 xl:right-3.5"
                       />
                     )}
                   </Link>
@@ -315,7 +320,7 @@ export function Navbar() {
                           }
                           if (event.key === "Escape") setMegaOpen(false);
                         }}
-                        className="absolute right-0.5 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-sm text-[#A1A1A1] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
+                        className="absolute right-0.5 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-sm text-muted transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
                       >
                         <ChevronDown
                           aria-hidden="true"
@@ -337,7 +342,7 @@ export function Navbar() {
               variant="primary"
               showArrow
               onClick={() => openInquiry()}
-              className="hidden font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.14em] sm:inline-flex lg:px-4 lg:py-2.5 lg:text-[11px] xl:px-6 xl:py-3.5 xl:text-sm"
+              className="hidden font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.14em] sm:inline-flex lg:px-3 lg:py-2 lg:text-[10px] xl:px-4 xl:py-2.5 xl:text-[11px]"
             >
               Let&apos;s Build Something
             </Button>
@@ -348,7 +353,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm border border-[rgba(245,245,245,0.22)] bg-[#0C0C0C] text-[#F5F5F5] transition-colors hover:border-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm border border-chrome/40 bg-deep text-chrome transition-colors hover:border-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -418,7 +423,7 @@ export function Navbar() {
                             EXPERTISE_SERVICE_PATHS[item.id] ?? "/services/"
                           }
                           onClick={() => setMegaOpen(false)}
-                          className="group flex items-center gap-3 rounded-sm px-3 py-2.5 text-[13px] text-[#C5C5C5] transition-colors hover:bg-white/[0.04] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
+                          className="group flex items-center gap-3 rounded-sm px-3 py-2.5 text-[13px] text-[#C5C5C5] transition-colors hover:bg-white/[0.04] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
                         >
                           <span className="text-[11px] font-semibold text-[#FF1724]">
                             {item.number}
@@ -438,14 +443,14 @@ export function Navbar() {
                       Selected Work
                     </p>
                     <div className="mt-4 flex flex-col">
-                      {SELECTED_PROJECTS.map((project) => (
+                      {projects.slice(0, 5).map((project) => (
                         <Link
                           key={project.id}
-                          href={`/work/${project.id}/`}
+                          href={`/projects/${project.id}/`}
                           onClick={() => setMegaOpen(false)}
-                          className="flex flex-col gap-0.5 rounded-sm px-3 py-2.5 transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
+                          className="flex flex-col gap-0.5 rounded-sm px-3 py-2.5 transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
                         >
-                          <span className="font-[family-name:var(--font-space-grotesk)] text-[13px] font-semibold tracking-[0.08em] text-[#F5F5F5]">
+                          <span className="font-[family-name:var(--font-space-grotesk)] text-[13px] font-semibold tracking-[0.08em] text-chrome">
                             {project.name}
                           </span>
                           <span className="text-[11px] text-[#7A7A7A]">
@@ -454,6 +459,14 @@ export function Navbar() {
                         </Link>
                       ))}
                     </div>
+                    <Link
+                      href="/projects/"
+                      onClick={() => setMegaOpen(false)}
+                      className="mt-3 inline-flex items-center gap-1.5 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C5C5C5] transition-colors hover:text-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+                    >
+                      All projects
+                      <ArrowUpRight aria-hidden="true" className="h-3 w-3 text-[#FF1724]" />
+                    </Link>
                     <Button
                       variant="primary"
                       showArrow
@@ -495,7 +508,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed bottom-0 right-0 top-0 z-10 flex w-full max-w-sm flex-col justify-between border-l border-[rgba(197,197,197,0.15)] bg-[#050505] p-6"
+              className="fixed bottom-0 right-0 top-0 z-10 flex w-full max-w-sm flex-col justify-between border-l border-[rgba(197,197,197,0.15)] bg-obsidian p-6"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -512,7 +525,7 @@ export function Navbar() {
                     type="button"
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close mobile menu"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm border border-[rgba(245,245,245,0.22)] bg-[#0C0C0C] text-[#F5F5F5] hover:border-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm border border-chrome/40 bg-deep text-chrome hover:border-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -532,7 +545,7 @@ export function Navbar() {
                           href={item.href}
                           onClick={() => setMobileOpen(false)}
                           aria-current={isActive ? "location" : undefined}
-                          className={`flex items-center justify-between border-b border-white/[0.08] py-3.5 font-[family-name:var(--font-space-grotesk)] text-lg font-medium transition-colors hover:text-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724] ${
+                          className={`flex items-center justify-between border-b border-white/[0.08] py-3.5 font-[family-name:var(--font-space-grotesk)] text-lg font-medium transition-colors hover:text-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson ${
                             isActive ? "text-white" : "text-[#C5C5C5]"
                           }`}
                         >

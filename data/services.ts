@@ -105,6 +105,36 @@ export const EXPERTISE_ITEMS: ExpertiseItem[] = [
     engineeringOutcome:
       "Digital flagships that communicate authority, clarify complex value, and convert serious inquiries.",
   },
+  {
+    id: "ecommerce-web",
+    number: "07",
+    title: "E-COMMERCE WEB DEVELOPMENT",
+    description:
+      "Engineering custom storefronts, headless commerce platforms, checkout flows, and inventory-synced commercial web systems.",
+    schematicType: "experience",
+    focusAreas: [
+      "Headless & server-rendered Next.js storefronts",
+      "Payment, checkout & shipping API integrations",
+      "Catalog, CRM & order workflow synchronization",
+    ],
+    engineeringOutcome:
+      "High-speed commerce platforms built for clean technical SEO, reliable transactions, and operational control.",
+  },
+  {
+    id: "wordpress-development",
+    number: "08",
+    title: "WORDPRESS DEVELOPMENT",
+    description:
+      "Building custom WordPress themes, bespoke plugins, WooCommerce stores, and headless WordPress platforms without template bloat.",
+    schematicType: "experience",
+    focusAreas: [
+      "Custom Gutenberg block themes & editorial workflows",
+      "Bespoke plugins, WooCommerce & CRM integrations",
+      "Headless WordPress paired with Next.js frontends",
+    ],
+    engineeringOutcome:
+      "Fast, maintainable WordPress platforms where editorial teams publish safely without sacrificing performance.",
+  },
 ];
 
 export interface ApproachStep {

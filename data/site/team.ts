@@ -13,6 +13,14 @@ export const TEAM_MEMBERS: TeamProfile[] = [
     id: "yusra-ateeq",
     name: "Yusra Ateeq",
     role: "Full-Stack Developer · Agentic AI · DevOps · WordPress Expert",
+    hierarchyTier: "ENGINEERING",
+    hierarchyLabel: "Full-Stack · AI · WordPress",
+    focusDiscipline: "Full-Stack Development & Agentic AI",
+    highlights: [
+      "Full-stack TypeScript + React/Next.js platforms",
+      "AI integrations: OpenAI, Gemini, Claude, RAG systems",
+      "20+ production projects across web, AI and WordPress",
+    ],
     summary:
       "Full-stack developer with 2+ years across modern web technologies and AI-powered applications. Combines engineering with a business background (BBA) to turn client requirements into production software, with 20+ projects delivered for 15+ clients across web, AI and WordPress.",
     location: "Karachi, Pakistan",
@@ -115,6 +123,14 @@ export const TEAM_MEMBERS: TeamProfile[] = [
     id: "syed-mujtaba-abbas",
     name: "Syed Mujtaba Abbas",
     role: "Full-Stack Developer · Agentic AI · DevOps · Robotics AI",
+    hierarchyTier: "ENGINEERING",
+    hierarchyLabel: "AI Systems · DevOps · Robotics",
+    focusDiscipline: "Agentic AI & Full-Stack Engineering",
+    highlights: [
+      "25+ shipped production systems across web and AI",
+      "Sanity CMS, WhatsApp Cloud API agents, LangGraph orchestration",
+      "Founder: AlphaMind, AlphaTech AI, SetupCI",
+    ],
     summary:
       "AI-focused full-stack developer and founder of AlphaMind, AlphaTech AI and SetupCI, with 25+ shipped production systems. Specialises in Next.js 16 and Sanity CMS e-commerce platforms, WhatsApp Cloud API agents, Playwright automation, FastAPI and Django backends and cloud delivery.",
     location: "Karachi, Pakistan",
@@ -205,8 +221,7 @@ export const TEAM_MEMBERS: TeamProfile[] = [
   },
 ];
 
-export const OUR_TEAM_PAGE: SeoPage = definePage({
-  path: "/about/our-team/",
+export const OUR_TEAM_PAGE: SeoPage = definePage({  path: "/about/our-team/",
   category: "company",
   title: "Our Team | Documented Engineers Behind SoftwDocs Work",
   description:
@@ -267,4 +282,106 @@ export const OUR_TEAM_PAGE: SeoPage = definePage({
     "/contact/",
   ],
   team: TEAM_MEMBERS,
+});
+
+export const YUSRA_ATEEQ_PAGE: SeoPage = definePage({
+  path: "/about/our-team/yusra-ateeq/",
+  category: "company",
+  title: "Yusra Ateeq | Full-Stack Developer & Agentic AI Engineer — SoftwDocs",
+  description:
+    "Source-documented profile of Yusra Ateeq: Full-Stack Developer specialising in React, Next.js, AI integrations and WordPress, published on the FUJIFENIX developers page.",
+  h1: "Yusra Ateeq — Full-Stack Developer & Agentic AI Engineer",
+  intent: "Review Yusra Ateeq's engineering profile",
+  intro:
+    "Yusra Ateeq is a full-stack developer with 2+ years across modern web technologies and AI-powered applications. This profile reproduces details published on the FUJIFENIX developers page.",
+  blocks: [
+    {
+      heading: "Engineering focus",
+      paragraphs: [
+        "Yusra combines interface engineering (React, Next.js, TypeScript) with backend services (Node.js, FastAPI, Python) and AI integrations (OpenAI, Gemini, Claude, RAG systems). WordPress and Sanity CMS delivery round out a full content-to-deployment stack.",
+      ],
+    },
+    {
+      heading: "Published background",
+      paragraphs: [
+        "BBA business background complements 2+ years of technical delivery: 20+ projects for 15+ clients spanning web platforms, AI-integrated tools and CMS-driven properties. Education at University of Ziauddin and Pak Collegiate.",
+      ],
+    },
+    {
+      heading: "Source and verification",
+      paragraphs: [
+        "All details on this page are sourced from the public FUJIFENIX developers page. They are not presented as independently verified SoftwDocs employment records or outcome claims. Visitors can follow each portfolio and social link to verify published information directly.",
+      ],
+    },
+  ],
+  faqs: [
+    {
+      question: "Where does this profile information come from?",
+      answer:
+        "From the public FUJIFENIX developers page, which names Yusra Ateeq as one of the developers behind that verified project.",
+    },
+    {
+      question: "Is this a SoftwDocs employment record?",
+      answer:
+        "No. The profile reproduces published source details without recasting them as unverified SoftwDocs roles or outcome claims.",
+    },
+    {
+      question: "How can I work with this engineer?",
+      answer:
+        "Use the structured brief on the contact page to describe your project. We will confirm capability fit before any direct technical conversation.",
+    },
+  ],
+  related: ["/about/our-team/", "/work/fujifenix/", "/about/our-expertise/", "/contact/"],
+  person: TEAM_MEMBERS[0],
+});
+
+export const SYED_MUJTABA_PAGE: SeoPage = definePage({
+  path: "/about/our-team/syed-mujtaba-abbas/",
+  category: "company",
+  title: "Syed Mujtaba Abbas | Full-Stack & Agentic AI Engineer — SoftwDocs",
+  description:
+    "Source-documented profile of Syed Mujtaba Abbas: AI-focused full-stack developer and founder of AlphaMind and AlphaTech AI, published on the FUJIFENIX developers page.",
+  h1: "Syed Mujtaba Abbas — AI-Focused Full-Stack Engineer",
+  intent: "Review Syed Mujtaba Abbas's engineering profile",
+  intro:
+    "Syed Mujtaba Abbas is an AI-focused full-stack developer and founder of AlphaMind, AlphaTech AI and SetupCI with 25+ shipped production systems. This profile reproduces details published on the FUJIFENIX developers page.",
+  blocks: [
+    {
+      heading: "Engineering focus",
+      paragraphs: [
+        "Specialises in Next.js 16 and Sanity CMS platforms, WhatsApp Cloud API agents, Playwright automation, FastAPI and Django backends, LangGraph orchestration and cloud delivery pipelines. Covers frontend interfaces through to production deployment.",
+      ],
+    },
+    {
+      heading: "Published background",
+      paragraphs: [
+        "Founder of AlphaMind, AlphaTech AI and SetupCI. The source profile lists 25+ shipped production systems across web applications, AI agents, browser automation and cloud infrastructure. Education at Superior University, Karachi, and GIAIC — Governor Sindh Initiative for AI, Web 3.0 and Metaverse.",
+      ],
+    },
+    {
+      heading: "Source and verification",
+      paragraphs: [
+        "All details on this page are sourced from the public FUJIFENIX developers page. They are not presented as independently verified SoftwDocs employment records or outcome claims. Visitors can follow each portfolio and social link to verify published information directly.",
+      ],
+    },
+  ],
+  faqs: [
+    {
+      question: "Where does this profile information come from?",
+      answer:
+        "From the public FUJIFENIX developers page, which names Syed Mujtaba Abbas as one of the developers behind that verified project.",
+    },
+    {
+      question: "What are his specialist interests?",
+      answer:
+        "The source profile lists Technical SEO, Physical AI, Humanoid robotics and Embodied intelligence as specialist interest areas.",
+    },
+    {
+      question: "How can I work with this engineer?",
+      answer:
+        "Use the structured brief on the contact page to describe your project. We will confirm capability fit before any direct technical conversation.",
+    },
+  ],
+  related: ["/about/our-team/", "/work/fujifenix/", "/about/our-expertise/", "/contact/"],
+  person: TEAM_MEMBERS[1],
 });

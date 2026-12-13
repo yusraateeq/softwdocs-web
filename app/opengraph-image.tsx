@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 
+export const alt = "SoftwDocs — technology engineering, intelligent systems, and custom software.";
+
 export const size = {
   width: 1200,
   height: 630,

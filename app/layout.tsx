@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
 import { MotionProvider } from "@/components/animations/MotionProvider";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SanityLive } from "@/sanity/lib/live";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { getStructuredData, siteMetadata } from "@/lib/metadata";
+import { fetchProjectsLive } from "@/sanity/lib/projects";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -21,29 +24,32 @@ const inter = Inter({
   display: "swap",
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
 export const metadata: Metadata = siteMetadata;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
   const { organization, website } = getStructuredData();
+  const projects = await fetchProjectsLive();
 
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#080808] text-[#F5F5F5] selection:bg-[#FF1724]/30 selection:text-[#F5F5F5]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
-        />
+      <body className="min-h-full bg-obsidian text-chrome selection:bg-crimson/30 selection:text-chrome">
+        <JsonLd schemas={[organization, website]} />
         <MotionProvider>
-          <Navbar />
+          <Navbar projects={projects} />
           {children}
           <Footer />
+          <SanityLive />
         </MotionProvider>
       </body>
     </html>

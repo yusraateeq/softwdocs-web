@@ -1,175 +1,128 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ArrowDownRight } from "lucide-react";
-import { HeroCanvas3D } from "@/components/home/HeroCanvas3D";
+import { ArrowRight, Check, CircleDot } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useInquiry } from "@/components/animations/MotionProvider";
+import { HeroAuroraBackdrop } from "@/components/home/HeroAuroraBackdrop";
+
+const DELIVERY_STEPS = [
+  {
+    number: "01",
+    title: "Understand the work",
+    detail: "Goals, users, and constraints",
+  },
+  {
+    number: "02",
+    title: "Build the right slice",
+    detail: "A practical scope you can review",
+  },
+  {
+    number: "03",
+    title: "Deliver with confidence",
+    detail: "Tested, documented, and ready to grow",
+  },
+];
 
 export function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-  const { openInquiry, prefersReducedMotion } = useInquiry();
-
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el || prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-      tl.fromTo(
-        el.querySelectorAll("[data-hero-meta]"),
-        { clipPath: "inset(0 100% 0 0)", opacity: 0 },
-        {
-          clipPath: "inset(0 0% 0 0)",
-          opacity: 1,
-          duration: 0.9,
-          stagger: 0.1,
-          clearProps: "clipPath,opacity",
-        }
-      )
-        .fromTo(
-          el.querySelectorAll("[data-hero-line]"),
-          { yPercent: 112, skewY: 2, opacity: 0 },
-          {
-            yPercent: 0,
-            skewY: 0,
-            opacity: 1,
-            duration: 1.1,
-            stagger: 0.12,
-            clearProps: "transform,opacity",
-          },
-          "-=0.55"
-        )
-        .fromTo(
-          el.querySelectorAll("[data-hero-footer]"),
-          { clipPath: "inset(0 0 100% 0)", y: 18, opacity: 0 },
-          {
-            clipPath: "inset(0 0 0% 0)",
-            y: 0,
-            opacity: 1,
-            duration: 0.85,
-            stagger: 0.1,
-            clearProps: "clipPath,transform,opacity",
-          },
-          "-=0.55"
-        );
-    }, el);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
+  const { openInquiry } = useInquiry();
 
   return (
     <section
-      ref={heroRef}
       id="home"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#080808] pt-24 pb-8 sm:pt-28 sm:pb-10"
+      data-brand-section="hero"
+      className="home-hero relative flex min-h-[min(760px,100svh)] items-center overflow-hidden bg-obsidian px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-28 lg:px-10 lg:pt-24"
     >
-      {/* Interactive Three.js WebGL 3D Sculptural Environment */}
-      <HeroCanvas3D />
+      <HeroAuroraBackdrop />
+      <div aria-hidden="true" className="home-hero-scrim pointer-events-none absolute inset-0 z-[1]" />
 
-      {/* Controlled Directional Contrast Scrim — Keeps 3D Sculpture Dominant on Right */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(95deg, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.64) 42%, rgba(8,8,8,0.08) 76%, rgba(8,8,8,0.42) 100%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="engineering-grid pointer-events-none absolute inset-0 opacity-35"
-      />
-
-      {/* Top Editorial Frame Strip */}
-      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-10">
-        <div
-          data-hero-meta
-          className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(192,192,192,0.18)] pb-4"
-        >
-          <div className="inline-flex items-center gap-3">
-            <span
-              className="crimson-beacon h-2.5 w-2.5 rounded-full"
-              aria-hidden="true"
-            />
-            <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C5C5C5]">
-              INDEPENDENT TECHNOLOGY ENGINEERING COMPANY
-            </span>
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+        <div className="max-w-3xl">
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-chrome/20 bg-[#14171B]/90 px-3.5 py-2 text-[11px] font-semibold text-silver shadow-sm backdrop-blur-sm sm:text-xs">
+            <CircleDot className="h-4 w-4 text-crimson" aria-hidden="true" />
+            Software, AI &amp; cloud engineering
           </div>
 
-          <span className="hidden font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.24em] text-[#A1A1A1] md:inline">
-            SOFTWARE · AGENTIC AI · CLOUD INFRASTRUCTURE
-          </span>
-        </div>
-      </div>
+          <h1 className="max-w-[20ch] font-display text-[clamp(2.3rem,4.8vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-chrome">
+            Software built around the way your business works.
+          </h1>
 
-      {/* Monumental Asymmetric Poster Typography */}
-      <div className="relative z-10 my-auto w-full px-5 py-10 sm:px-8 lg:px-10">
-        <h1 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(3.15rem,9.2vw,8.75rem)] font-bold leading-[0.89] tracking-[-0.04em]">
-          <span className="block overflow-hidden pb-[0.04em]">
-            <span data-hero-line className="block text-[#F5F5F5]">
-              WE ENGINEER
-            </span>
-          </span>
-          <span className="block overflow-hidden pb-[0.04em] sm:pl-[8%] lg:pl-[12%]">
-            <span data-hero-line className="chrome-text block">
-              WHAT DOESN&apos;T
-            </span>
-          </span>
-          <span className="block overflow-hidden pb-[0.06em]">
-            <span data-hero-line className="crimson-gloss-text block">
-              EXIST YET.
-            </span>
-          </span>
-        </h1>
-      </div>
+          <p className="mt-5 max-w-xl text-sm leading-6 text-body sm:text-base sm:leading-7">
+            We design and build custom software, AI automation, and cloud systems
+            around your team&apos;s real needs—with clear scope, practical delivery,
+            and room to grow.
+          </p>
 
-      {/* Bottom Architectural Dock */}
-      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-10">
-        <div className="chrome-hairline mb-6" />
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div data-hero-footer className="lg:col-span-6">
-            <p className="max-w-xl text-base leading-relaxed text-[#D0D0D0] sm:text-lg lg:text-xl">
-              From intelligent systems to sophisticated digital products, we turn
-              complex challenges into engineered possibilities.
-            </p>
-          </div>
-
-          <div
-            data-hero-footer
-            className="flex flex-col gap-3.5 sm:flex-row sm:items-center lg:col-span-6 lg:justify-end"
-          >
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button
               variant="primary"
               onClick={() => openInquiry()}
               showArrow
-              className="px-7 py-4 text-xs uppercase tracking-[0.14em]"
+              className="px-6 py-3.5 text-sm"
             >
-              Start a Project
+              Talk to our team
             </Button>
             <Button
               variant="secondary"
               href="#work"
               showArrow
-              className="px-7 py-4 text-xs uppercase tracking-[0.14em]"
+              className="px-6 py-3.5 text-sm"
             >
-              Explore Our Work
+              View selected work
             </Button>
-            <a
-              href="#about"
-              aria-label="Scroll to Brand Manifesto"
-              className="specular-sweep hidden h-12 w-12 items-center justify-center border border-[rgba(245,245,245,0.26)] bg-[#0E0E0E]/90 text-[#C5C5C5] transition-colors hover:border-[#FF1724] hover:text-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724] xl:inline-flex"
-            >
-              <ArrowDownRight className="h-4 w-4 text-[#FF1724]" />
-            </a>
+          </div>
+
+          <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-chrome/15 pt-5 text-xs text-body sm:text-sm">
+            <span className="inline-flex items-center gap-2">
+              <Check className="h-4 w-4 text-crimson" aria-hidden="true" />
+              Built for your workflow
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Check className="h-4 w-4 text-crimson" aria-hidden="true" />
+              Clear, staged delivery
+            </span>
           </div>
         </div>
+
+        <aside
+          aria-label="Our delivery approach"
+          className="obsidian-panel relative mx-auto w-full max-w-lg p-5 sm:p-6"
+        >
+          <div className="flex items-start justify-between gap-5 border-b border-chrome/10 pb-4">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-silver sm:text-[11px]">
+                A clear path forward
+              </p>
+              <h2 className="mt-2 max-w-[19ch] font-display text-xl font-semibold leading-tight tracking-tight text-chrome sm:text-2xl">
+                From first brief to dependable software.
+              </h2>
+            </div>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-elevated text-crimson">
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </span>
+          </div>
+
+          <ol className="mt-1">
+            {DELIVERY_STEPS.map((step, index) => (
+              <li
+                key={step.number}
+                className={`flex gap-3.5 py-3.5 ${index < DELIVERY_STEPS.length - 1 ? "border-b border-chrome/10" : ""}`}
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-elevated text-[11px] font-bold text-crimson">
+                  {step.number}
+                </span>
+                <div>
+                  <h3 className="font-semibold text-chrome">{step.title}</h3>
+                  <p className="mt-0.5 text-xs leading-5 text-body sm:text-sm">{step.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-1 rounded-lg bg-elevated px-3.5 py-2.5 text-xs leading-5 text-body sm:text-sm">
+            No one-size-fits-all packages. The plan starts with your goals and
+            the systems you already use.
+          </p>
+        </aside>
       </div>
     </section>
   );

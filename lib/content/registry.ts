@@ -7,7 +7,7 @@ import { COUNTRY_SERVICE_PAGES } from "@/data/site/country-services";
 import { ARTICLE_PAGES } from "@/data/site/articles";
 import { INSIGHT_CATEGORY_PAGES, INSIGHT_INDEX_PAGE } from "@/data/site/insights";
 import { CITY_SERVICE_PAGES } from "@/data/site/cities";
-import { OUR_TEAM_PAGE } from "@/data/site/team";
+import { OUR_TEAM_PAGE, YUSRA_ATEEQ_PAGE, SYED_MUJTABA_PAGE } from "@/data/site/team";
 
 export const ALL_CONTENT_PAGES: SeoPage[] = [
   INSIGHT_INDEX_PAGE,
@@ -20,6 +20,8 @@ export const ALL_CONTENT_PAGES: SeoPage[] = [
   ...INSIGHT_CATEGORY_PAGES,
   ...CITY_SERVICE_PAGES,
   OUR_TEAM_PAGE,
+  YUSRA_ATEEQ_PAGE,
+  SYED_MUJTABA_PAGE,
 ];
 
 export interface ValidationIssue {

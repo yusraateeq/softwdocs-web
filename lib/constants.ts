@@ -14,15 +14,16 @@ export const BRAND = {
   logoHeight: 267,
 } as const;
 
+export const DEFAULT_SOCIAL_IMAGE = "/images/architectural-obsidian-horizon.jpg";
+
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
   { label: "Our Team", href: "/about/our-team/" },
   { label: "Services", href: "/services/" },
-  { label: "Industries", href: "/industries/" },
-  { label: "Locations", href: "/locations/" },
   { label: "Work", href: "/work/" },
-  { label: "Insights", href: "/insights/" },
+  { label: "Projects", href: "/projects/" },
+  { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
 

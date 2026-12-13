@@ -28,7 +28,7 @@ export function Industries() {
                 WHERE TECHNOLOGY MEETS REAL PROBLEMS
               </span>
             </div>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.3rem,5.4vw,5.1rem)] font-bold leading-[0.94] tracking-[-0.035em]">
+            <h2 className="font-display text-[clamp(2rem,4.4vw,3.6rem)] font-bold leading-[0.94] tracking-[-0.03em]">
               <span className="text-[#F5F5F5]">SOLUTIONS THAT </span>
               <span className="chrome-text">CROSS </span>
               <span className="crimson-gloss-text">INDUSTRIES.</span>

@@ -27,6 +27,10 @@ export interface TeamProfile {
   id: string;
   name: string;
   role: string;
+  hierarchyTier: string;
+  hierarchyLabel: string;
+  focusDiscipline: string;
+  highlights: string[];
   summary: string;
   location: string;
   image: string;
@@ -62,19 +66,21 @@ export interface SeoPage {
   blocks: ContentBlock[];
   faqs: Faq[];
   related: string[];
-  updatedAt: string;
+  updatedAt?: string;
   published: boolean;
   /** Set for article pages; drives Article JSON-LD and date display. */
   publishedAt?: string;
   article?: {
     category: string;
-    publishedAt: string;
+    publishedAt?: string;
     sectionSlugs: string[];
   };
   /** Set where a verified project is genuinely relevant. */
   projectSlugs?: string[];
   /** Source-attributed people shown on a dedicated team page. */
   team?: TeamProfile[];
+  /** Individual team member profile for dedicated SEO profile pages. */
+  person?: TeamProfile;
 }
 
 export interface PageInput extends Omit<SeoPage, "published" | "updatedAt"> {
@@ -82,12 +88,9 @@ export interface PageInput extends Omit<SeoPage, "published" | "updatedAt"> {
   updatedAt?: string;
 }
 
-const DEFAULT_UPDATED_AT = "2026-11-26";
-
 export function definePage(input: PageInput): SeoPage {
   return {
     ...input,
     published: input.published ?? true,
-    updatedAt: input.updatedAt ?? DEFAULT_UPDATED_AT,
   };
 }

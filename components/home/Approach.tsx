@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { APPROACH_STEPS } from "@/data/services";
@@ -8,148 +8,92 @@ import { useInquiry } from "@/components/animations/MotionProvider";
 
 export function Approach() {
   const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const railRef = useRef<HTMLDivElement>(null);
   const { prefersReducedMotion } = useInquiry();
 
   useEffect(() => {
     const section = sectionRef.current;
-    const track = trackRef.current;
-    const rail = railRef.current;
-    if (!section || !track || prefersReducedMotion) return;
+    if (!section || prefersReducedMotion) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const mm = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        section.querySelectorAll("[data-approach-step]"),
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 78%",
+            once: true,
+          },
+        }
+      );
+    }, section);
 
-    mm.add("(min-width: 1024px)", () => {
-      const getScrollAmount = () =>
-        Math.max(0, track.scrollWidth - window.innerWidth + 160);
-      if (getScrollAmount() <= 0) return;
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${Math.max(400, getScrollAmount() * 0.9)}`,
-          pin: true,
-          scrub: 0.7,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      tl.to(track, {
-        x: () => -getScrollAmount(),
-        ease: "none",
-      });
-
-      if (rail) {
-        tl.fromTo(
-          rail,
-          { scaleX: 0.08 },
-          { scaleX: 1, ease: "none" },
-          0
-        );
-      }
-
-      const cards = track.querySelectorAll("[data-approach-card]");
-      if (cards.length) {
-        tl.fromTo(
-          cards,
-          { y: 18 },
-          { y: -12, stagger: 0.12, ease: "sine.inOut" },
-          0
-        );
-      }
-    });
-
-    return () => {
-      mm.revert();
-    };
+    return () => ctx.revert();
   }, [prefersReducedMotion]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-[rgba(192,192,192,0.16)] bg-[#0A0A0A] py-14 sm:py-16 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-14"
+      data-brand-section="approach"
+      className="approach-section relative overflow-hidden border-t border-chrome/15 py-10 sm:py-12 lg:py-14"
+      style={{ background: "#08090b" }}
     >
-      <div className="w-full px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 border-b border-[rgba(192,192,192,0.16)] pb-8 lg:flex-row lg:items-end">
-          <div>
-            <div className="mb-4 inline-flex items-center gap-3">
-              <span className="crimson-beacon h-2.5 w-2.5 rounded-full" aria-hidden="true" />
-              <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.26em] text-[#C5C5C5]">
-                HOW WE THINK
-              </span>
-            </div>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.2rem,4.6vw,4.4rem)] font-bold leading-[0.95] tracking-[-0.03em]">
-              <span className="chrome-text">THOUGHTFUL BY DESIGN. </span>
-              <span className="text-[#F5F5F5]">PRECISE BY ENGINEERING.</span>
-            </h2>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="mb-5 flex items-center justify-between gap-4 border-b border-chrome/15 pb-3 sm:mb-7" data-approach-intro>
+          <div className="inline-flex items-center gap-3">
+            <span className="h-2 w-2 rounded-full bg-[#e11d2e] shadow-[0_0_12px_rgba(225,29,46,0.4)]" aria-hidden="true" />
+            <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.22em] text-silver">
+              How we work
+            </span>
           </div>
-
-          <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.22em] text-[#7A7A7A]">
-            4-Phase Execution Continuum
+          <span className="text-right font-[family-name:var(--font-space-grotesk)] text-[9px] font-medium uppercase tracking-[0.14em] text-muted sm:text-[10px]">
+            Four focused phases
           </span>
         </div>
 
-        {/* Continuous Crimson Lacquer Conduit Rail */}
-        <div
-          aria-hidden="true"
-          className="relative mt-10 hidden h-[2px] w-full bg-[rgba(192,192,192,0.15)] lg:block"
-        >
-          <div
-            ref={railRef}
-            className="crimson-lacquer-bar h-full w-full origin-left"
-          />
+        <div className="mb-14 grid items-end gap-4 md:grid-cols-[1.1fr_0.7fr] md:gap-12 sm:mb-16" data-approach-intro>
+          <div className="approach-heading-wrap relative isolate">
+            <span aria-hidden="true" className="approach-heading-ambient pointer-events-none absolute" />
+            <h2 className="relative z-10 max-w-[18ch] font-display text-[clamp(2.15rem,4.2vw,3.7rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-chrome">
+              Thoughtful by design. <span className="approach-heading-accent">Precise by engineering.</span>
+            </h2>
+          </div>
+          <p className="max-w-lg text-sm leading-6 text-body sm:text-base sm:leading-7">
+            From understanding the challenge to evolving the solution, each phase has a clear purpose and outcome.
+          </p>
         </div>
-      </div>
 
-      {/* Horizontal Scroll Stage Track (Desktop Pinned / Mobile Vertical Connected) */}
-      <div className="mt-10 w-full overflow-visible px-5 sm:px-8 lg:px-12">
-        <div
-          ref={trackRef}
-          className="flex w-full flex-col gap-6 lg:flex-row lg:gap-8"
-        >
+        <ol className="grid gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-4 xl:gap-4">
           {APPROACH_STEPS.map((step, idx) => (
-            <article
-              key={step.number}
-              data-approach-card
-              className="obsidian-panel ambient-chrome-sweep relative flex shrink-0 flex-col justify-between overflow-hidden p-7 sm:p-10 lg:min-h-[320px] lg:w-[380px] xl:w-[440px]"
-            >
-              {/* Top Stage Metadata */}
-              <div className="flex items-center justify-between border-b border-[rgba(192,192,192,0.14)] pb-4">
-                <span className="crimson-gloss-text font-[family-name:var(--font-space-grotesk)] text-xs font-bold uppercase tracking-[0.22em]">
-                  STAGE {step.number}
-                </span>
-                <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] uppercase tracking-[0.18em] text-[#7A7A7A]">
-                  0{idx + 1} / 04
-                </span>
+            <li key={step.number} data-approach-step className="approach-step-card group relative flex min-h-[270px] flex-col overflow-hidden rounded-2xl border border-chrome/12 bg-[#0d0f12] p-5 sm:min-h-[290px] sm:p-6">
+              <span aria-hidden="true" className="approach-step-card-glow pointer-events-none absolute inset-0" />
+              <div className="relative z-10 flex items-center justify-between border-b border-chrome/10 pb-4">
+                <span className="font-[family-name:var(--font-space-grotesk)] text-[9px] font-semibold uppercase tracking-[0.18em] text-muted">Phase {step.number}</span>
+                <span className="font-display text-3xl font-semibold leading-none text-crimson/80">0{idx + 1}</span>
               </div>
-
-              {/* Oversized Chrome Background Numeral + Title */}
-              <div className="my-8">
-                <div className="chrome-text font-[family-name:var(--font-space-grotesk)] text-6xl font-bold leading-none tracking-tighter sm:text-7xl">
-                  {step.number}
-                </div>
-                <h3 className="mt-5 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-[#F5F5F5] sm:text-3xl">
-                  {step.title}
+              <div className="relative z-10 mt-5">
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-chrome sm:text-[1.7rem]">
+                  {step.title.charAt(0) + step.title.slice(1).toLowerCase()}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-[#A1A1A1]">
+                <p className="mt-3 text-sm leading-6 text-body">
                   {step.description}
                 </p>
               </div>
-
-              {/* Bottom Deliverable Artifact Bar */}
-              <div className="flex items-center justify-between border-t border-[rgba(192,192,192,0.14)] pt-4">
-                <span className="text-xs font-medium tracking-[0.06em] text-[#C5C5C5]">
-                  {step.artifactLabel}
-                </span>
-                <span className="crimson-beacon h-2.5 w-2.5 rounded-full" />
+              <div className="relative z-10 mt-auto flex items-start gap-2.5 border-t border-chrome/10 pt-4">
+                <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson/80" />
+                <p className="text-xs font-medium leading-5 text-silver sm:text-[13px]">{step.artifactLabel}</p>
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

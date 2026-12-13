@@ -246,6 +246,126 @@ export const SERVICE_PAGES: SeoPage[] = [
     projectSlugs: ["edgeway-security"],
   }),
   definePage({
+    path: "/services/ecommerce-development/",
+    category: "service",
+    title: "E-commerce Web Development | Custom Storefronts & Commerce — SoftwDocs",
+    description:
+      "E-commerce web development for custom storefronts, headless commerce platforms, checkout integrations and inventory-synced order workflows.",
+    h1: "E-commerce web platforms engineered for conversion and scale",
+    intent: "Build an e-commerce web platform",
+    intro:
+      "Modern e-commerce requires fast storefront rendering, accurate inventory state and reliable payment and fulfillment integrations. We build custom and headless commerce systems without template bottlenecks.",
+    blocks: [
+      {
+        heading: "Problems this solves",
+        paragraphs: [
+          "Off-the-shelf store themes often struggle with slow page loads, rigid catalog rules, fragmented ERP or CRM sync and checkout customizations that break on updates. We engineer clean commerce boundaries where catalog, pricing and order state stay consistent.",
+        ],
+      },
+      {
+        heading: "Capabilities and deliverables",
+        paragraphs: [
+          "Delivery covers server-rendered product catalogs, faceted search, cart and checkout orchestration, payment gateway integration, headless CMS content modeling and back-office order or inventory synchronization.",
+        ],
+        bullets: [
+          "Fast server-rendered and headless storefronts",
+          "Payment, tax and shipping provider integrations",
+          "Inventory, CRM and order management sync",
+        ],
+      },
+      {
+        heading: "Technical architecture",
+        paragraphs: [
+          "We separate storefront presentation from catalog, pricing and order-processing contracts so payment providers, CMS platforms and warehouse tools can evolve independently without risking checkout reliability.",
+        ],
+      },
+      {
+        heading: "Relevant industries",
+        paragraphs: [
+          "E-commerce web engineering supports direct-to-consumer brands, B2B wholesale portals, multi-vendor marketplaces and commercial trade organizations.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you build headless e-commerce storefronts?",
+        answer:
+          "Yes. We build custom React and Next.js storefronts backed by headless CMS and commerce APIs for speed, SEO and full design control.",
+      },
+      {
+        question: "Can you integrate our existing payment and inventory systems?",
+        answer:
+          "Yes. Payment gateways, shipping APIs, ERP and CRM tools are connected through versioned integration adapters with idempotent order handling.",
+      },
+      {
+        question: "How is storefront SEO and performance handled?",
+        answer:
+          "Product and category routes are server-rendered with structured metadata, canonical URLs, clean Core Web Vitals and optimized image delivery.",
+      },
+    ],
+    related: ["/services/web-application-development/", "/services/crm-development/", "/industries/ecommerce/"],
+  }),
+  definePage({
+    path: "/services/wordpress-development/",
+    category: "service",
+    title: "WordPress Development | Custom Themes, Plugins & Headless WP — SoftwDocs",
+    description:
+      "WordPress development services for custom themes, bespoke plugins, WooCommerce storefronts, headless WordPress architectures and performance hardening.",
+    h1: "WordPress platforms built cleanly beyond bloated templates",
+    intent: "Hire a WordPress development team",
+    intro:
+      "WordPress works best when treated as a disciplined engineering platform rather than a stack of conflicting plugins. We build custom themes, clean plugins and headless WordPress setups built for speed and maintainability.",
+    blocks: [
+      {
+        heading: "Problems this solves",
+        paragraphs: [
+          "Many WordPress sites slow down and break during updates because they rely on heavy page builders and dozens of overlapping third-party plugins. We replace fragile plugin chains with lean, purpose-built themes, custom blocks and predictable code.",
+        ],
+      },
+      {
+        heading: "Capabilities and deliverables",
+        paragraphs: [
+          "Delivery covers custom block themes, Advanced Custom Fields and Gutenberg editorial workflows, bespoke plugin development, WooCommerce customization, REST or GraphQL headless APIs and Core Web Vitals optimization.",
+        ],
+        bullets: [
+          "Custom WordPress themes and Gutenberg blocks",
+          "Bespoke plugins, WooCommerce and API integrations",
+          "Headless WordPress with Next.js frontends",
+        ],
+      },
+      {
+        heading: "Technical architecture",
+        paragraphs: [
+          "We keep presentation, custom post types and third-party integrations cleanly separated, with staging workflows, automated backups and security hardening so editorial teams can publish safely without breaking layout or performance.",
+        ],
+      },
+      {
+        heading: "Relevant industries",
+        paragraphs: [
+          "WordPress engineering fits content-heavy marketing sites, B2B corporate flagships, editorial publications, WooCommerce stores and organizations needing straightforward editorial control.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you build custom themes without heavy page builders?",
+        answer:
+          "Yes. We build clean custom themes and native Gutenberg block workflows that load fast and avoid brittle visual-builder lock-in.",
+      },
+      {
+        question: "Can you support WooCommerce and headless WordPress?",
+        answer:
+          "Yes. We engineer both traditional WooCommerce stores and headless WordPress backends paired with modern React or Next.js frontends.",
+      },
+      {
+        question: "Can you clean up and speed up an existing WordPress site?",
+        answer:
+          "We audit plugin overhead, database queries, caching and theme bottlenecks first, then stage cleanup without interrupting live publishing.",
+      },
+    ],
+    related: ["/services/ecommerce-development/", "/services/web-application-development/", "/services/custom-software-development/"],
+  }),
+  definePage({
     path: "/services/enterprise-software-development/",
     category: "service",
     title: "Enterprise Software Development | Internal Platforms — SoftwDocs",

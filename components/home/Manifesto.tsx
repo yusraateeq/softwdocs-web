@@ -1,44 +1,34 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Crosshair, Layers3, ScanSearch } from "lucide-react";
 import { useInquiry } from "@/components/animations/MotionProvider";
-
-const STATEMENT_WORDS: Array<{ text: string; accent?: "crimson" | "chrome" }> = [
-  { text: "THE" },
-  { text: "FUTURE", accent: "chrome" },
-  { text: "ISN'T" },
-  { text: "BUILT" },
-  { text: "BY" },
-  { text: "FOLLOWING" },
-  { text: "THE" },
-  { text: "OBVIOUS.", accent: "crimson" },
-];
 
 const MANIFESTO_BEATS = [
   {
-    roman: "I",
-    label: "ASK BETTER QUESTIONS",
-    text: "Technology creates possibilities. Engineering turns those possibilities into reality.",
+    number: "01",
+    label: "Start with the real problem",
+    text: "We get clear on your goals, users, and constraints before choosing what to build.",
+    Icon: ScanSearch,
   },
   {
-    roman: "II",
-    label: "PRECISION OVER NOISE",
-    text: "We believe meaningful innovation begins with asking better questions, understanding complex problems, and building solutions with precision.",
+    number: "02",
+    label: "Make every decision count",
+    text: "Focused engineering turns complex challenges into dependable, useful software.",
+    Icon: Crosshair,
   },
   {
-    roman: "III",
-    label: "UNIFIED DISCIPLINES",
-    text: "At SoftwDocs, we bring software engineering, artificial intelligence, automation, and infrastructure together to create technology that moves ideas forward.",
+    number: "03",
+    label: "Connect the whole system",
+    text: "Software, AI, automation, and infrastructure work together around your business.",
+    Icon: Layers3,
   },
 ];
 
 export function Manifesto() {
   const sectionRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
-  const sweepRef = useRef<HTMLDivElement>(null);
   const { prefersReducedMotion } = useInquiry();
 
   useEffect(() => {
@@ -48,75 +38,41 @@ export function Manifesto() {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      if (bgRef.current) {
-        gsap.fromTo(
-          bgRef.current,
-          { scale: 1.14, yPercent: -7 },
-          {
-            scale: 1,
-            yPercent: 7,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.7,
-            },
-          }
-        );
-      }
-
-      if (sweepRef.current) {
-        gsap.fromTo(
-          sweepRef.current,
-          { scaleX: 0.05 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 68%",
-              end: "bottom 65%",
-              scrub: 0.6,
-            },
-          }
-        );
-      }
-
-      const words = section.querySelectorAll("[data-manifesto-word]");
-      if (words.length) {
-        gsap.fromTo(
-          words,
-          { opacity: 0.14, y: 22 },
-          {
-            opacity: 1,
-            y: 0,
-            stagger: 0.08,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 74%",
-              end: "center 46%",
-              scrub: 0.6,
-            },
-          }
-        );
-      }
-
       gsap.fromTo(
-        section.querySelectorAll("[data-manifesto-beat]"),
-        { clipPath: "inset(0 0 100% 0)", y: 24, opacity: 0.2 },
+        section.querySelectorAll("[data-manifesto-reveal]"),
+        { y: 28, opacity: 0 },
         {
-          clipPath: "inset(0 0 0% 0)",
           y: 0,
           opacity: 1,
-          duration: 0.9,
-          stagger: 0.14,
+          duration: 0.8,
+          stagger: 0.12,
           ease: "power3.out",
-          clearProps: "clipPath,transform,opacity",
+          clearProps: "transform,opacity",
           scrollTrigger: {
-            trigger: section.querySelector("[data-manifesto-beats]"),
-            start: "top 85%",
+            trigger: section,
+            start: "top 76%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        section.querySelectorAll("[data-manifesto-card]"),
+        { y: 38, scale: 0.92, rotationX: 9, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          rotationX: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.2,
+          ease: "back.out(1.25)",
+          transformOrigin: "center bottom",
+          transformPerspective: 900,
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: section.querySelector("[data-manifesto-principles]"),
+            start: "top 88%",
             once: true,
           },
         }
@@ -130,93 +86,61 @@ export function Manifesto() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative overflow-hidden border-t border-[rgba(192,192,192,0.16)] bg-[#070707] py-16 sm:py-20 lg:py-24"
+      data-brand-section="manifesto"
+      className="manifesto-section relative overflow-hidden border-t border-chrome/15 bg-obsidian py-10 sm:py-12 lg:py-16"
     >
-      {/* Full-bleed Custom 3D Monolith Backdrop */}
-      <div
-        ref={bgRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-38 will-change-transform"
-      >
-        <Image
-          src="/images/crimson-chrome-monolith.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 75% 65% at 50% 42%, rgba(8,8,8,0.48) 0%, rgba(8,8,8,0.9) 72%, #080808 100%)",
-        }}
-      />
+      <div aria-hidden="true" className="manifesto-orb manifesto-orb--one pointer-events-none absolute" />
+      <div aria-hidden="true" className="manifesto-orb manifesto-orb--two pointer-events-none absolute" />
 
-      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-10">
-        {/* Eyebrow */}
-        <div className="mb-10 flex items-center justify-between border-b border-[rgba(192,192,192,0.16)] pb-4">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="mb-5 flex items-center justify-between sm:mb-7" data-manifesto-reveal>
           <div className="inline-flex items-center gap-3">
             <span className="crimson-beacon h-2.5 w-2.5 rounded-full" aria-hidden="true" />
-            <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.26em] text-[#C5C5C5]">
-              OUR PHILOSOPHY
+            <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.24em] text-silver">
+              Our philosophy
             </span>
           </div>
-          <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] uppercase tracking-[0.22em] text-[#A1A1A1]">
-            01 {"//"} MANIFESTO
+          <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] uppercase tracking-[0.2em] text-muted">
+            01 <span className="text-crimson">/</span> Manifesto
           </span>
         </div>
 
-        {/* Full-Width Oversized Editorial Statement */}
-        <h2 className="font-[family-name:var(--font-space-grotesk)] text-[clamp(2.4rem,6.4vw,6.2rem)] font-bold leading-[0.96] tracking-[-0.035em]">
-          {STATEMENT_WORDS.map((word, index) => (
-            <span
-              key={index}
-              data-manifesto-word
-              className={`mr-[0.24em] inline-block will-change-transform ${
-                word.accent === "crimson"
-                  ? "crimson-gloss-text"
-                  : word.accent === "chrome"
-                  ? "chrome-text"
-                  : "text-[#F5F5F5]"
-              }`}
-            >
-              {word.text}
-            </span>
-          ))}
-        </h2>
-
-        {/* Scrubbed Crimson Lacquer Axis */}
-        <div className="mt-16 h-[2px] w-full bg-[rgba(192,192,192,0.14)]">
-          <div
-            ref={sweepRef}
-            className="crimson-lacquer-bar h-full w-full origin-left"
-          />
-        </div>
-
-        {/* Horizontal 3-Beat Editorial Ribbon */}
-        <div
-          data-manifesto-beats
-          className="grid grid-cols-1 gap-8 pt-12 md:grid-cols-3 lg:gap-12"
-        >
-          {MANIFESTO_BEATS.map((beat) => (
-            <div key={beat.roman} data-manifesto-beat className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="crimson-gloss-text font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-[0.2em]">
-                  {beat.roman}
-                </span>
-                <span className="h-[1px] flex-1 bg-gradient-to-r from-[rgba(245,245,245,0.35)] to-transparent" />
-                <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1A1]">
-                  {beat.label}
-                </span>
-              </div>
-              <p className="text-base leading-relaxed text-[#D0D0D0] sm:text-lg">
-                {beat.text}
-              </p>
+        <div className="grid items-center gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+          <div data-manifesto-reveal>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-crimson-bright sm:text-xs">
+              Better questions. Better software.
+            </p>
+            <h2 className="max-w-[15ch] font-display text-[clamp(2.1rem,4vw,3.55rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-chrome">
+              The future isn&apos;t built by following the <span className="crimson-gloss-text">obvious.</span>
+            </h2>
+            <p className="mt-4 max-w-lg text-sm leading-6 text-body sm:text-base sm:leading-7">
+              Technology creates possibilities. Thoughtful engineering turns them into dependable tools that move your business forward.
+            </p>
+            <div className="mt-5 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.15em] text-muted sm:text-[11px]">
+              <span className="h-px w-8 bg-crimson" />
+              Built around your real work
             </div>
-          ))}
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-2 lg:gap-3" data-manifesto-principles>
+            {MANIFESTO_BEATS.map(({ number, label, text, Icon }) => (
+              <article
+                key={number}
+                data-manifesto-card
+                className={`manifesto-principle group relative overflow-hidden rounded-xl border border-white/[0.09] bg-white/[0.025] p-4 sm:p-4 ${number === "03" ? "md:col-span-2 md:flex md:items-center md:gap-5" : ""}`}
+              >
+                <div className={`mb-5 flex items-center justify-between ${number === "03" ? "md:mb-0 md:w-12 md:shrink-0 md:flex-col md:items-start md:gap-3" : ""}`}>
+                  <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold tracking-[0.16em] text-crimson-bright">{number}</span>
+                  <Icon className="h-4 w-4 text-silver/70 transition-colors group-hover:text-crimson-bright" strokeWidth={1.5} aria-hidden="true" />
+                </div>
+                <div className={number === "03" ? "md:flex md:flex-1 md:items-center md:justify-between md:gap-8" : ""}>
+                  <h3 className="font-display text-lg font-semibold leading-snug text-chrome">{label}</h3>
+                  <p className={`mt-2 text-xs leading-5 text-body sm:text-[13px] ${number === "03" ? "md:mt-0 md:max-w-[34rem]" : ""}`}>{text}</p>
+                </div>
+                <div aria-hidden="true" className={`manifesto-principle-accent mt-5 h-px w-full bg-gradient-to-r from-crimson/60 via-white/10 to-transparent ${number === "03" ? "md:mt-0 md:h-10 md:w-px md:shrink-0 md:bg-gradient-to-b" : ""}`} />
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

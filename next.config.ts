@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
         pathname: "/developers/**",
         search: "",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.sanity.io",
+        port: "",
+        pathname: "/images/**",
+        search: "",
+      },
     ],
   },
   partialPrefetching: true,

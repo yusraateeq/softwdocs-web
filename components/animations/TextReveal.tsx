@@ -75,7 +75,7 @@ export function TextReveal({
             ? "crimson-gloss-text"
             : line.variant === "chrome"
             ? "chrome-text"
-            : "text-[#F5F5F5]";
+            : "text-chrome";
 
         return (
           <span key={index} className="block overflow-hidden pb-[0.06em]">

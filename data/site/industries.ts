@@ -484,6 +484,7 @@ const inputs: IndustryInput[] = [
       "Order orchestration services with auditable state transitions.",
     ],
     services: [
+      "/services/ecommerce-development/",
       "/services/frontend-development/",
       "/services/api-development/",
       "/services/cloud-engineering/",

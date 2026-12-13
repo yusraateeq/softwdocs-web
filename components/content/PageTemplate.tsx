@@ -50,7 +50,7 @@ export function PageHeader({ page }: { page: SeoPage }) {
       <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.24em] text-[#FF1724]">
         {CATEGORY_LABELS[page.category] ?? "Engineering"}
       </p>
-      <h1 className="mt-5 font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-[#F5F5F5] sm:text-4xl lg:text-[52px]">
+      <h1 className="mt-5 font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold leading-[1.12] tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl lg:text-[40px]">
         {page.h1}
       </h1>
       <p className="mt-6 text-base leading-relaxed text-[#A1A1A1] sm:text-lg">
@@ -60,8 +60,8 @@ export function PageHeader({ page }: { page: SeoPage }) {
         <span className="border border-white/10 bg-white/[0.03] px-3 py-1.5 uppercase tracking-[0.14em]">
           {page.intent}
         </span>
-        <span>Updated {page.updatedAt}</span>
-        {page.article && <span>Published {page.publishedAt ?? page.updatedAt}</span>}
+        {page.updatedAt && <span>Updated {page.updatedAt}</span>}
+        {page.article && page.publishedAt && <span>Published {page.publishedAt}</span>}
       </div>
     </header>
   );

@@ -5,25 +5,24 @@ import { Approach } from "@/components/home/Approach";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { Technology } from "@/components/home/Technology";
 import { WhySoftwDocs } from "@/components/home/WhySoftwDocs";
-import { Industries } from "@/components/home/Industries";
 import { EngineeringPrinciples } from "@/components/home/EngineeringPrinciples";
-import { Insights } from "@/components/home/Insights";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { fetchProjectsLive } from "@/sanity/lib/projects";
 
-export default function Home() {
+export default async function Home() {
+  const projects = await fetchProjectsLive();
+
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#080808]">
+    <div className="relative flex min-h-screen flex-col bg-obsidian">
       <main id="main-content" className="flex-1">
         <Hero />
         <Manifesto />
         <Expertise />
         <Approach />
-        <FeaturedWork />
+        <FeaturedWork projects={projects} />
         <Technology />
         <WhySoftwDocs />
-        <Industries />
         <EngineeringPrinciples />
-        <Insights />
         <FinalCTA />
       </main>
     </div>

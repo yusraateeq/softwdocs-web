@@ -92,6 +92,15 @@ export function buildKeywords(page: SeoPage): string[] {
       (slug) => PROJECT_LABELS[slug] ?? slugToLabel(slug)
     ),
     ...(page.team ?? []).flatMap((person) => [person.name, person.role]),
+    ...(page.person
+      ? [
+          page.person.name,
+          page.person.role,
+          page.person.focusDiscipline,
+          page.person.location,
+          ...page.person.skillGroups.flatMap((group) => group.skills.slice(0, 3)),
+        ]
+      : []),
     ...page.blocks.slice(0, 4).map((block) => cleanPhrase(block.heading)),
   ];
 
