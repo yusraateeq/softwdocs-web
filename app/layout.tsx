@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MotionProvider } from "@/components/animations/MotionProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SanityLive } from "@/sanity/lib/live";
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${spaceGrotesk.variable} ${inter.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-obsidian text-chrome selection:bg-crimson/30 selection:text-chrome">
+        <GoogleAnalytics />
         <JsonLd schemas={[organization, website]} />
         <MotionProvider>
           <Navbar projects={projects} />
