@@ -14,8 +14,8 @@ import { SELECTED_PROJECTS, type ProjectItem } from "@/data/projects";
 
 const SLIDE_INTERVAL = 7000;
 
-/** The homepage only promotes the newest projects; the rest live on /projects/. */
-const HOME_PROJECT_LIMIT = 3;
+/** Show every published project on the homepage carousel. */
+const HOME_PROJECT_LIMIT = undefined as number | undefined;
 
 export function FeaturedWork({
   projects: sanityProjects,
@@ -27,9 +27,12 @@ export function FeaturedWork({
   const [paused, setPaused] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const projects = (
-    sanityProjects.length > 0 ? sanityProjects : SELECTED_PROJECTS
-  ).slice(0, HOME_PROJECT_LIMIT);
+  const allProjects =
+    sanityProjects.length > 0 ? sanityProjects : SELECTED_PROJECTS;
+  const projects =
+    typeof HOME_PROJECT_LIMIT === "number"
+      ? allProjects.slice(0, HOME_PROJECT_LIMIT)
+      : allProjects;
   const count = projects.length;
 
   const goTo = useCallback(

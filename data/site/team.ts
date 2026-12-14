@@ -223,56 +223,47 @@ export const TEAM_MEMBERS: TeamProfile[] = [
 
 export const OUR_TEAM_PAGE: SeoPage = definePage({  path: "/about/our-team/",
   category: "company",
-  title: "Our Team | Documented Engineers Behind SoftwDocs Work",
+  title: "Our Team — Engineering is Human. | SoftwDocs",
   description:
-    "Meet the two source-documented engineers behind the FUJIFENIX website: Yusra Ateeq and Syed Mujtaba Abbas, with their published roles, skills, education and profiles.",
-  h1: "Our team: engineers behind verified work",
-  intent: "Meet the delivery engineers",
+    "Meet the people behind SoftwDocs — engineers working across full-stack development, agentic AI, cloud, automation and digital experiences, with their published roles and profiles.",
+  h1: "Engineering is Human.",
+  intent: "Meet the people behind the work",
   intro:
-    "We keep team information evidence-led. The profiles below come from the public FUJIFENIX developers page, which documents who designed and built the FUJIFENIX website — one of the verified projects on this site. Roles, skills, education and links are attributed to that source rather than invented for this website.",
+    "Behind every intelligent system, digital product and engineering solution is a team of people who make it happen.",
   blocks: [
     {
-      heading: "Evidence before identity",
+      heading: "How we work",
       paragraphs: [
-        "Public team pages often rely on unverified titles, headcounts and office claims. This page takes a narrower approach: it presents only the two engineers named on the FUJIFENIX developers page and keeps their published details connected to that source. Where a claim comes from the source profile, it is treated as source-stated information rather than an independent assertion by SoftwDocs.",
-        "The result is a team view that can be audited. Visitors can follow each portfolio and social link, compare the stated skills with the service pages on this site, and read the related project dossier without relying on anonymous credentials or decorative biographies.",
+        "We work as a close engineering team — thinking through problems together, challenging assumptions, and taking ownership from first concept to final delivery. Every system we build is shaped by practical judgment, clean craft, and a commitment to solutions that hold up in the real world.",
       ],
     },
     {
-      heading: "Capabilities represented in the profiles",
+      heading: "Collective expertise",
       paragraphs: [
-        "Together, the two published profiles cover much of the stack used by modern delivery teams: typed frontend applications, full stack APIs, retrieval and agent systems, cloud pipelines and content platforms. Yusra Ateeq's source profile emphasises React and Next.js interfaces, Python and Node services, AI integrations and WordPress or Sanity delivery. Syed Mujtaba Abbas's source profile adds Sanity commerce patterns, WhatsApp API agents, browser automation, Python backends and robotics-oriented AI interests.",
-        "These are documented capability areas, not promises of availability. They explain how a single project can span public interfaces, structured content and business workflows without treating each surface as an unrelated deliverable.",
-      ],
-    },
-    {
-      heading: "How to work with this team",
-      paragraphs: [
-        "If your project needs the same combination of interface engineering, intelligent components and delivery automation, start with a bounded brief. We will identify which capabilities are relevant, which decisions carry the most risk and whether a small first slice is the right next step.",
-        "We do not publish team size, office addresses, certifications or outcome metrics that have not been verified. This page changes only when additional source-backed profiles or delivery evidence become available.",
+        "The team works across full stack development, agentic AI engineering, cloud and DevOps, automation, robotics and IoT, UI/UX and digital experiences, and SEO and web engineering.",
       ],
     },
   ],
   faqs: [
     {
-      question: "Who are the engineers listed on this page?",
+      question: "Who is on the SoftwDocs team?",
       answer:
-        "The page lists Yusra Ateeq and Syed Mujtaba Abbas, the two developers named on the FUJIFENIX developers page as the people who designed and built that website.",
+        "The team page profiles Yusra Ateeq, Full-Stack Developer, and Syed Mujtaba Abbas, AI-focused Full-Stack Engineer, with their published roles, core expertise and profile links.",
     },
     {
-      question: "Where does the profile information come from?",
+      question: "What disciplines does the team cover?",
       answer:
-        "Roles, background notes, skills, education and external links are taken from the public FUJIFENIX developers page. Each profile on this page links back to that source so the information can be checked directly.",
+        "Full stack development, agentic AI engineering, cloud and DevOps, automation, robotics and IoT, UI/UX and digital experiences, and SEO and web engineering.",
     },
     {
-      question: "Are these claims about SoftwDocs employment?",
+      question: "Where can I see each engineer's full profile?",
       answer:
-        "No. The source describes them as the developers of the FUJIFENIX website. We present their published profiles without recasting them as unverified SoftwDocs roles, office locations or achievement claims.",
+        "Each member section links to a dedicated profile page, alongside LinkedIn and portfolio links where those are published.",
     },
     {
-      question: "Can clients contact these engineers through SoftwDocs?",
+      question: "How do I start a project with the team?",
       answer:
-        "Use the structured inquiry brief on the contact page to describe an engineering need. We will confirm the relevant capabilities and working arrangement before any direct technical conversation is arranged.",
+        "Use the contact page to share a short brief. The team will confirm the relevant capabilities and the right next step before any engagement begins.",
     },
   ],
   related: [

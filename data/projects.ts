@@ -49,6 +49,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "Structured Data Modeling",
     ],
     previewVariant: "industrial",
+    video: { src: "/fujifenix.mp4", alt: "FUJIFENIX project video" },
   },
   {
     id: "karachi-gum",
@@ -70,6 +71,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "Workflow Automation",
     ],
     previewVariant: "crm",
+    video: { src: "/karachigum.mp4", alt: "KARACHI GUM project video" },
   },
   {
     id: "edgeway-security",
@@ -91,6 +93,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "Full-Stack TypeScript",
     ],
     previewVariant: "security",
+    video: { src: "/edgeway.mp4", alt: "EDGEWAY SECURITY project video" },
   },
   {
     id: "baghdadi",
@@ -113,6 +116,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "Structured Menu Architecture",
     ],
     previewVariant: "industrial",
+    video: { src: "/baghdadi.mp4", alt: "BAGHDADI project video" },
   },
   {
     id: "al-momin-perfumes",
@@ -135,6 +139,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "Responsive Interface Design",
     ],
     previewVariant: "crm",
+    video: { src: "/perfume.mp4", alt: "AL-MOMIN PERFUMES project video" },
   },
   {
     id: "safi-co",
@@ -157,6 +162,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "Structured Content Model",
     ],
     previewVariant: "industrial",
+    video: { src: "/safico.mp4", alt: "SAFI & CO. project video" },
   },
   {
     id: "vitamins-store-pk",
@@ -179,5 +185,6 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "Responsive Interface Design",
     ],
     previewVariant: "crm",
+    video: { src: "/vitamin.mp4", alt: "VITAMINS STORE PK project video" },
   },
 ];

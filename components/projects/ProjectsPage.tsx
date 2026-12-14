@@ -5,6 +5,34 @@ import type { ProjectItem } from "@/data/projects";
 import { InquiryButton } from "@/components/about/InquiryButton";
 
 function ProjectArtwork({ project }: { project: ProjectItem }) {
+  if (project.video) {
+    if (project.video.embed) {
+      return (
+        <iframe
+          src={project.video.src}
+          title={`${project.name} project video`}
+          className="absolute inset-0 h-full w-full"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      );
+    }
+
+    return (
+      <video
+        src={project.video.src}
+        poster={project.video.poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={project.video.alt ?? `${project.name} project video`}
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+    );
+  }
+
   if (project.image) {
     return (
       <Image

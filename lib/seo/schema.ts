@@ -143,8 +143,12 @@ function teamPersonSchema(page: SeoPage, member: TeamProfile) {
 export function pageSchemas(page: SeoPage): object[] {
   const schemas: object[] = [
     { "@context": "https://schema.org", ...breadcrumbSchema(page.path) },
-    { "@context": "https://schema.org", ...faqSchema(page) },
   ];
+
+  // Only emit FAQ structured data when the page actually renders FAQ copy.
+  if (page.faqs.length > 0) {
+    schemas.push({ "@context": "https://schema.org", ...faqSchema(page) });
+  }
 
   if (page.category === "service" || page.category === "country-service" || page.category === "city-service") {
     schemas.push({ "@context": "https://schema.org", ...serviceSchema(page) });

@@ -26,6 +26,20 @@ const projectClient = createClient({
   useCdn: false,
 });
 
+/**
+ * Local project films shipped in /public. Used only when a Sanity project has
+ * no uploaded/external video yet, so the real public videos still render.
+ */
+const LOCAL_PROJECT_VIDEOS: Record<string, string> = {
+  fujifenix: "/fujifenix.mp4",
+  "karachi-gum": "/karachigum.mp4",
+  "edgeway-security": "/edgeway.mp4",
+  baghdadi: "/baghdadi.mp4",
+  "al-momin-perfumes": "/perfume.mp4",
+  "safi-co": "/safico.mp4",
+  "vitamins-store-pk": "/vitamin.mp4",
+};
+
 interface SanityImageRef {
   asset?: { _ref?: string; _type?: string };
   alt?: string;
@@ -71,7 +85,8 @@ function mapProject(doc: ProjectDoc, index: number): ProjectItem | null {
   const uploadedVideo = doc.videoFile?.asset?.url ?? null;
   const externalVideo = doc.videoUrl ?? null;
   const embedUrl = externalVideo ? toEmbedUrl(externalVideo) : null;
-  const videoSrc = uploadedVideo ?? embedUrl ?? externalVideo;
+  const localVideo = LOCAL_PROJECT_VIDEOS[doc.slug] ?? null;
+  const videoSrc = uploadedVideo ?? embedUrl ?? externalVideo ?? localVideo;
 
   return {
     id: doc.slug,
