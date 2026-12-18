@@ -140,6 +140,9 @@ export function ServicesPage({ page }: { page: SeoPage }) {
                 <span className="text-muted">{groups.length} disciplines</span>
                 <span className="text-silver">{totalServices} published scopes</span>
               </div>
+              <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-muted">
+                Remote delivery · Worldwide
+              </p>
             </div>
           </div>
         </div>

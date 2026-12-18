@@ -305,6 +305,14 @@ export const CITY_REGISTRY: CityRecord[] = [
 const countryBySlug = new Map(COUNTRY_PAGES.map((page) => [page.path.split("/")[2], page]));
 const serviceBySlug = new Map(SERVICE_PAGES.map((page) => [page.path.split("/")[2], page]));
 
+function titleCaseSlug(slug: string): string {
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
 export const CITY_SERVICE_PAGES: SeoPage[] = CITY_REGISTRY.filter(
   (record) => record.qualified
 ).map((record) => {
@@ -320,47 +328,53 @@ export const CITY_SERVICE_PAGES: SeoPage[] = CITY_REGISTRY.filter(
     throw new Error(`City page failed quality gate: ${record.city}`);
   }
 
+  const serviceName = titleCaseSlug(record.service);
+  const serviceLower = serviceName.toLowerCase();
+
   return definePage({
     path: `/locations/${record.country}/${record.city}/${record.service}/`,
     category: "city-service",
-    title: `${record.service.replace(/-/g, " ")} in ${record.name} | SoftwDocs`,
-    description: `Remote engineering for ${record.name}: ${service.description} Local context is described without claiming an office or physical presence.`,
-    h1: `${service.h1} for businesses in ${record.name}`,
-    intent: `City service: ${record.name}`,
-    intro: `${qualifiedContext} This page describes remotely delivered engineering for ${record.name} and does not claim a local office, address or entity.`,
+    title: `${serviceName} in ${record.name} | Remote Engineering - SoftwDocs`,
+    description: `Remote ${serviceLower} for businesses in ${record.name}. ${service.description} No local office claimed.`,
+    h1: `${serviceName} for businesses in ${record.name}`,
+    intent: `${serviceName} in ${record.name}`,
+    intro: `${qualifiedContext} SoftwDocs delivers this work remotely for ${record.name} teams with documented scope, clear ownership, and verifiable delivery. No local office or physical address is claimed.`,
     blocks: [
       {
-        heading: `Engineering context in ${record.name}`,
+        heading: `How ${serviceLower} fits ${record.name} teams`,
         paragraphs: [
-          `The local context shapes which decisions are made first. These are engineering considerations, not claims of completed projects in ${record.name}.`,
+          qualifiedContext,
+          `For ${record.name} organizations, the practical starting point is a bounded ${serviceLower} scope with explicit acceptance criteria so architecture and delivery decisions are reviewable before rollout expands.`,
         ],
       },
       {
-        heading: `Applications for ${record.name} organizations`,
+        heading: `Typical ${serviceLower} applications`,
         paragraphs: [
-          `Delivery includes documented boundaries, a reviewable first slice and verification in a deployed environment. Stakeholders in ${record.name} follow progress through artifacts rather than assumptions.`,
+          `Examples of how ${serviceLower} can be scoped for ${record.name} organizations:`,
         ],
         bullets: record.applications,
       },
       {
-        heading: "Related capabilities and evidence",
+        heading: "Remote delivery model",
         paragraphs: [
-          "For implementation detail, follow the service page. For regional context, return to the country page; verified evidence is limited to published work dossiers.",
+          `Collaboration with ${record.name} teams runs remotely through shared documentation, architecture reviews, and scheduled working sessions. Decisions, interfaces, and release steps are recorded in writing.`,
+          "This page describes remote engineering availability and delivery context. It does not claim a local office, address, or physical presence.",
         ],
       },
     ],
     faqs: [
       { question: record.faq[0], answer: record.faq[1] },
       {
-        question: `Do you claim a local presence in ${record.name}?`,
-        answer: "No. SoftwDocs delivers engineering remotely and does not claim offices, addresses or local entities.",
+        question: `How do we start a ${serviceLower} project in ${record.name}?`,
+        answer:
+          "Start with a bounded brief: the workflow, users, constraints, and the first slice to ship. SoftwDocs then proposes scope, architecture, and a reviewable delivery plan.",
       },
       {
-        question: `How do ${record.name} stakeholders review progress?`,
-        answer: "Through deployed slices, written decisions and recorded review points.",
+        question: "Do you need a local office to work with our team?",
+        answer: `No. SoftwDocs works remotely with ${record.name} businesses and does not claim a local office or physical presence.`,
       },
     ],
-    related: [service.path, country.path, "/work/", "/contact/"],
+    related: [service.path, country.path, "/services/", "/contact/"],
     projectSlugs: service.projectSlugs,
   });
 });

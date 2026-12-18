@@ -45,7 +45,7 @@ Environment variables (`.env.local` locally, project settings on Vercel):
 NEXT_PUBLIC_SANITY_PROJECT_ID=
 NEXT_PUBLIC_SANITY_DATASET=
 SANITY_REVALIDATE_SECRET=        # shared secret for the revalidation webhook
-NEXT_PUBLIC_GA_MEASUREMENT_ID=   # optional: GA4 Measurement ID (G-XXXXXXX)
+# Analytics: Vercel Analytics is enabled via @vercel/analytics (no GA env var needed).
 ```
 
 ### Project pages

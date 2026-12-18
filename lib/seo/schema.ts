@@ -61,12 +61,15 @@ function faqSchema(page: SeoPage) {
 function serviceSchema(page: SeoPage) {
   return {
     "@type": "Service",
+    "@id": `${absoluteUrl(page.path)}#service`,
     name: page.h1,
+    serviceType: page.intent || page.h1,
     description: page.description,
-    provider: { "@type": "Organization", name: BRAND.name, url: SITE_URL },
+    provider: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: BRAND.name, url: SITE_URL },
     url: absoluteUrl(page.path),
     areaServed: "Worldwide",
-    audience: { "@type": "BusinessAudience" },
+    availableLanguage: ["en"],
+    audience: { "@type": "BusinessAudience", audienceType: "Businesses worldwide" },
   };
 }
 
@@ -150,7 +153,12 @@ export function pageSchemas(page: SeoPage): object[] {
     schemas.push({ "@context": "https://schema.org", ...faqSchema(page) });
   }
 
-  if (page.category === "service" || page.category === "country-service" || page.category === "city-service") {
+  if (
+    page.category === "service" ||
+    page.category === "country" ||
+    page.category === "country-service" ||
+    page.category === "city-service"
+  ) {
     schemas.push({ "@context": "https://schema.org", ...serviceSchema(page) });
   }
   if (page.category === "insight") {

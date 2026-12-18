@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
-import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { Analytics } from "@vercel/analytics/next";
 import { MotionProvider } from "@/components/animations/MotionProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SanityLive } from "@/sanity/lib/live";
@@ -35,6 +35,13 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = siteMetadata;
 
+export const viewport: Viewport = {
+  themeColor: "#08090B",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const { organization, website } = getStructuredData();
   const projects = await fetchProjectsLive();
@@ -45,7 +52,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${spaceGrotesk.variable} ${inter.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-obsidian text-chrome selection:bg-crimson/30 selection:text-chrome">
-        <GoogleAnalytics />
+        <Analytics />
         <JsonLd schemas={[organization, website]} />
         <MotionProvider>
           <Navbar projects={projects} />

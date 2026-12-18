@@ -1,46 +1,60 @@
 import type { Metadata } from "next";
-import { BRAND, DEFAULT_SOCIAL_IMAGE, getVerifiedSocialLinks, SITE_URL } from "./constants";
+import {
+  BRAND,
+  DEFAULT_SOCIAL_IMAGE,
+  getVerifiedContactEmail,
+  getVerifiedSocialLinks,
+  SITE_URL,
+} from "./constants";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "SoftwDocs | Technology Engineering & Intelligent Systems",
+    default:
+      "SoftwDocs | Global Software Engineering, Agentic AI & Automation Company",
     template: "%s | SoftwDocs",
   },
   description:
-    "SoftwDocs is an independent technology engineering company building custom software, Agentic AI systems, intelligent automation, cloud infrastructure, and DevOps platforms.",
+    "SoftwDocs is a global technology engineering company delivering custom software development, Agentic AI systems, intelligent automation, cloud engineering, DevOps, and digital platforms for businesses worldwide.",
   applicationName: BRAND.name,
   keywords: [
-    "Technology Engineering Company",
-    "Software Development Company",
-    "Intelligent Digital Solutions",
-    "Agentic AI Development",
-    "AI Automation Solutions",
-    "Custom Software Development",
-    "Full Stack Development",
-    "Cloud Engineering",
-    "DevOps Services",
-    "Business Software Solutions",
-    "Enterprise Web Applications",
+    "Global software development company",
+    "Worldwide software engineering services",
+    "Custom software development company",
+    "Agentic AI development company",
+    "AI automation services",
+    "Cloud engineering services",
+    "DevOps services",
+    "Web application development",
+    "Full stack development company",
+    "Remote software engineering team",
+    "Enterprise software solutions",
+    "Technology engineering company",
   ],
-  alternates: {
-    canonical: "/",
-  },
+  category: "technology",
+  // Canonical is set per-page to avoid accidental canonicalization to home.
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
     siteName: BRAND.name,
-    title: "SoftwDocs — We Don't Just Build Tech. We Engineer The Future.",
+    title: "SoftwDocs | Global Software Engineering & Agentic AI Company",
     description:
-      "Intelligent systems, sophisticated software, Agentic AI architectures, cloud engineering, and bespoke digital platforms designed for what comes next.",
-    images: [{ url: DEFAULT_SOCIAL_IMAGE, width: 1365, height: 768, alt: "SoftwDocs obsidian and crimson engineering landscape" }],
+      "Custom software, Agentic AI, automation, cloud engineering, and digital platforms delivered remotely for businesses worldwide.",
+    images: [
+      {
+        url: DEFAULT_SOCIAL_IMAGE,
+        width: 1365,
+        height: 768,
+        alt: "SoftwDocs — global technology engineering company",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SoftwDocs | Technology Engineering & Intelligent Systems",
+    title: "SoftwDocs | Global Software Engineering & Agentic AI",
     description:
-      "Transforming complex challenges into intelligent digital products, scalable software, and resilient technology systems.",
+      "Custom software, Agentic AI systems, automation, cloud engineering, and digital platforms for businesses worldwide.",
     images: [DEFAULT_SOCIAL_IMAGE],
   },
   robots: {
@@ -62,6 +76,7 @@ export const siteMetadata: Metadata = {
 
 export function getStructuredData() {
   const sameAs = getVerifiedSocialLinks().map((item) => item.href);
+  const contactEmail = getVerifiedContactEmail();
 
   const organization = {
     "@context": "https://schema.org",
@@ -70,17 +85,34 @@ export function getStructuredData() {
     name: BRAND.name,
     url: SITE_URL,
     logo: `${SITE_URL}${BRAND.logoPath}`,
+    image: `${SITE_URL}${DEFAULT_SOCIAL_IMAGE}`,
     description: BRAND.footerDescription,
+    areaServed: "Worldwide",
+    availableLanguage: ["en"],
     knowsAbout: [
       "Software Engineering",
+      "Custom Software Development",
       "Agentic AI Systems",
       "Intelligent Automation",
       "Cloud Infrastructure",
       "DevOps Engineering",
-      "Custom Digital Solutions",
+      "Web Application Development",
+      "API Development",
       "Robotics and Hardware Integration",
       "Digital Experience Engineering",
     ],
+    ...(contactEmail
+      ? {
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              contactType: "sales",
+              email: contactEmail,
+              availableLanguage: ["en"],
+            },
+          ],
+        }
+      : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 

@@ -191,7 +191,16 @@ export async function getProjectSitemapEntries(): Promise<
   cacheTag(PROJECTS_CACHE_TAG);
 
   try {
-    return (await projectClient.fetch(PROJECT_SITEMAP_QUERY)) ?? [];
+    const docs =
+      (await projectClient.fetch<Array<{ slug: string; _updatedAt?: string }>>(
+        PROJECT_SITEMAP_QUERY
+      )) ?? [];
+    const bySlug = new Map(docs.map((doc) => [doc.slug, doc]));
+    // Always include static fallbacks so public/local projects stay indexable.
+    for (const project of SELECTED_PROJECTS) {
+      if (!bySlug.has(project.id)) bySlug.set(project.id, { slug: project.id });
+    }
+    return Array.from(bySlug.values());
   } catch {
     return SELECTED_PROJECTS.map((project) => ({ slug: project.id }));
   }

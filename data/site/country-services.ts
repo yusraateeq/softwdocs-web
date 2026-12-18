@@ -727,6 +727,14 @@ const combos: ComboInput[] = [
 const countryBySlug = new Map(COUNTRY_PAGES.map((page) => [page.path.split("/")[2], page]));
 const serviceBySlug = new Map(SERVICE_PAGES.map((page) => [page.path.split("/")[2], page]));
 
+function titleCaseSlug(slug: string): string {
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
 export const COUNTRY_SERVICE_PAGES: SeoPage[] = combos.map((combo) => {
   const country = countryBySlug.get(combo.country);
   const service = serviceBySlug.get(combo.service);
@@ -736,28 +744,30 @@ export const COUNTRY_SERVICE_PAGES: SeoPage[] = combos.map((combo) => {
   }
 
   const countryName = COUNTRY_NAMES[combo.country] ?? country.h1;
-  const serviceName = service.h1.toLowerCase();
+  const serviceName = titleCaseSlug(combo.service);
+  const serviceLower = serviceName.toLowerCase();
 
   return definePage({
     path: `/locations/${combo.country}/${combo.service}/`,
     category: "country-service",
-    title: `${service.h1.split(" ").slice(0, 5).join(" ")} in ${countryName} | SoftwDocs`,
-    description: `${service.description} Tailored to the ${countryName} business context and delivered remotely.`,
-    h1: `${service.h1} for ${countryName}`,
-    intent: `${countryName}: ${serviceName}`,
-    intro: `${combo.angle} This page describes remote ${serviceName} collaboration for ${countryName}; no local office or entity is claimed.`,
+    title: `${serviceName} in ${countryName} | Remote Delivery - SoftwDocs`,
+    description: `Remote ${serviceLower} for businesses in ${countryName}. ${service.description} No local office claimed.`,
+    h1: `${serviceName} for ${countryName}`,
+    intent: `${serviceName} in ${countryName}`,
+    intro: `${combo.angle} SoftwDocs delivers this ${serviceLower} work remotely for ${countryName} teams with documented scope and verifiable delivery. No local office or entity is claimed.`,
     blocks: [
       {
-        heading: `Why ${countryName} organizations consider this capability`,
+        heading: `Why ${serviceLower} matters for ${countryName} teams`,
         paragraphs: [
-          `The ${countryName} context shapes which decisions matter first. These are engineering considerations, not claims of completed projects in the market.`,
+          combo.angle,
+          `For ${countryName} organizations, the right starting point is a bounded scope with clear ownership, interfaces, and acceptance criteria before the rollout expands.`,
         ],
         bullets: combo.demand,
       },
       {
-        heading: `What remote delivery includes for ${countryName}`,
+        heading: `What remote ${serviceLower} delivery includes`,
         paragraphs: [
-          `The ${serviceName} engagement is structured around documented boundaries, a reviewable first slice and verification in a deployed environment. Stakeholders in ${countryName} see progress through artifacts rather than status assumptions.`,
+          `Engagements are structured around documented boundaries, a reviewable first slice, and verification in a deployed environment. Stakeholders in ${countryName} can follow progress through artifacts and written decisions.`,
         ],
         bullets: [
           "Architecture and boundary definition",
@@ -768,14 +778,14 @@ export const COUNTRY_SERVICE_PAGES: SeoPage[] = combos.map((combo) => {
       {
         heading: `Applications relevant to ${countryName}`,
         paragraphs: [
-          "These applications translate the capability into concrete systems without attributing them to unverified clients.",
+          `Examples of how ${serviceLower} can be scoped for ${countryName} organizations:`,
         ],
         bullets: combo.applications,
       },
       {
         heading: "Related engineering capabilities",
         paragraphs: [
-          `For architecture detail, follow the main ${serviceName} page. For broader regional context, return to the ${countryName} location page or the verified work dossiers.`,
+          `For full implementation detail, see the main ${serviceLower} service page. For broader regional context, use the ${countryName} location page and the published work dossiers.`,
         ],
       },
     ],
@@ -783,14 +793,14 @@ export const COUNTRY_SERVICE_PAGES: SeoPage[] = combos.map((combo) => {
       { question: combo.faq[0], answer: combo.faq[1] },
       {
         question: `Do you have an office in ${countryName}?`,
-        answer: "No. SoftwDocs delivers engineering work remotely and does not claim offices, addresses or local entities in this market.",
+        answer: "No. SoftwDocs delivers engineering work remotely and does not claim offices, addresses, or local entities in this market.",
       },
       {
         question: `How is progress made visible to ${countryName} stakeholders?`,
-        answer: "Through deployed slices, written decisions, recorded review points and shared technical documentation.",
+        answer: "Through deployed slices, written decisions, recorded review points, and shared technical documentation.",
       },
     ],
-    related: [service.path, country.path, "/work/", "/contact/"],
+    related: [service.path, country.path, "/services/", "/contact/"],
     projectSlugs: service.projectSlugs,
   });
 });

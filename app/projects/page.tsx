@@ -4,24 +4,25 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { fetchProjectsLive } from "@/sanity/lib/projects";
 import { BRAND, DEFAULT_SOCIAL_IMAGE, SITE_URL } from "@/lib/constants";
 
+const title = "Software Engineering Projects & Case Studies";
 const description =
-  "Documented SoftwDocs projects: industrial platforms, commercial CRM systems and security operations tooling engineered for real organisations.";
+  "Explore SoftwDocs projects and case studies across web platforms, business systems, and custom software delivered for real organizations.";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title,
   description,
   alternates: { canonical: "/projects/" },
   openGraph: {
     type: "website",
     url: "/projects/",
-    title: `Projects | ${BRAND.name}`,
+    title: `${title} | ${BRAND.name}`,
     description,
     siteName: BRAND.name,
-    images: [{ url: DEFAULT_SOCIAL_IMAGE, width: 1200, height: 630, alt: "SoftwDocs projects" }],
+    images: [{ url: DEFAULT_SOCIAL_IMAGE, width: 1200, height: 630, alt: "SoftwDocs software engineering projects and case studies" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Projects | ${BRAND.name}`,
+    title: `${title} | ${BRAND.name}`,
     description,
     images: [DEFAULT_SOCIAL_IMAGE],
   },

@@ -699,13 +699,13 @@ export const COMPANY_PAGES: SeoPage[] = [
   definePage({
     path: "/services/",
     category: "taxonomy",
-    title: "Services | Custom Software, AI, Cloud & Automation — SoftwDocs",
+    title: "Software Engineering Services Worldwide | AI, Cloud & Automation - SoftwDocs",
     description:
-      "Browse SoftwDocs engineering services: custom software, agentic AI, automation, cloud, DevOps, CRM, enterprise integration and robotics software.",
+      "Explore SoftwDocs services for businesses worldwide: custom software development, agentic AI, automation, cloud engineering, DevOps, CRM, integrations, and robotics software.",
     h1: "Engineering services for intelligent digital systems",
-    intent: "Browse service pages",
+    intent: "Browse worldwide engineering services",
     intro:
-      "Each service page addresses a distinct search intent and delivery question: what problem the capability solves, what is built, how it is architected and how it is verified in production.",
+      "SoftwDocs delivers these engineering services remotely for businesses worldwide. Each service page explains the problem it solves, what gets built, how it is architected, and how it is verified in production.",
     blocks: [
       {
         heading: "Choose by problem, not by technology name",

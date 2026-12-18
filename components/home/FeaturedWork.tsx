@@ -1,310 +1,401 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Layers,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SELECTED_PROJECTS, type ProjectItem } from "@/data/projects";
-
-const SLIDE_INTERVAL = 7000;
-
-/** Show every published project on the homepage carousel. */
-const HOME_PROJECT_LIMIT = undefined as number | undefined;
+import { useInquiry } from "@/components/animations/MotionProvider";
 
 export function FeaturedWork({
   projects: sanityProjects,
 }: {
   projects: ProjectItem[];
 }) {
-  const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [paused, setPaused] = useState(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const { prefersReducedMotion } = useInquiry();
+  const [active, setActive] = useState(0);
 
-  const allProjects =
-    sanityProjects.length > 0 ? sanityProjects : SELECTED_PROJECTS;
-  const projects =
-    typeof HOME_PROJECT_LIMIT === "number"
-      ? allProjects.slice(0, HOME_PROJECT_LIMIT)
-      : allProjects;
+  const projects = useMemo(() => {
+    const all = sanityProjects.length > 0 ? sanityProjects : SELECTED_PROJECTS;
+    return all;
+  }, [sanityProjects]);
+
   const count = projects.length;
 
-  const goTo = useCallback(
-    (next: number) => {
-      setDirection(next > index ? 1 : -1);
-      setIndex((next + count) % count);
-    },
-    [index, count]
-  );
-
-  const next = useCallback(() => {
-    setDirection(1);
-    setIndex((i) => (i + 1) % count);
-  }, [count]);
-
-  const prev = useCallback(() => {
-    setDirection(-1);
-    setIndex((i) => (i - 1 + count) % count);
-  }, [count]);
-
   useEffect(() => {
-    if (paused || count < 2) return;
-    const t = window.setInterval(next, SLIDE_INTERVAL);
-    return () => window.clearInterval(t);
-  }, [paused, next, count]);
+    const section = sectionRef.current;
+    const pin = pinRef.current;
+    const track = trackRef.current;
+    if (!section || !pin || !track || prefersReducedMotion || count < 2) return;
 
-  // Keep the slide in range if a live Sanity update shrinks the list.
-  useEffect(() => {
-    if (count === 0) return;
-    setIndex((current) => (current >= count ? 0 : current));
-  }, [count]);
+    gsap.registerPlugin(ScrollTrigger);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [next, prev]);
+    const mm = gsap.matchMedia();
 
-  const activeIndex = count > 0 ? index % count : 0;
-  const project = projects[activeIndex];
-  // Prefer the live site from Sanity; fall back to the case study page.
-  const liveHref = project.liveUrl || `/projects/${project.id}/`;
-  const opensNewTab = Boolean(project.liveUrl);
+    mm.add("(min-width: 1024px)", () => {
+      const getDistance = () => Math.max(0, track.scrollWidth - pin.clientWidth);
 
-  const variants = {
-    enter: (dir: number) => ({
-      x: dir > 0 ? "6%" : "-6%",
-      opacity: 0,
-    }),
-    center: { x: "0%", opacity: 1 },
-    exit: (dir: number) => ({
-      x: dir > 0 ? "-6%" : "6%",
-      opacity: 0,
-    }),
+      const tween = gsap.to(track, {
+        x: () => -getDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: pin,
+          start: "top top+=88px",
+          end: () => `+=${Math.max(getDistance(), window.innerHeight * 0.8)}`,
+          scrub: 0.8,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const idx = Math.round(self.progress * (count - 1));
+            setActive((prev) => (prev === idx ? prev : idx));
+            if (progressRef.current) {
+              progressRef.current.style.transform = `scaleX(${0.08 + self.progress * 0.92})`;
+            }
+          },
+        },
+      });
+
+      const intro = section.querySelectorAll<HTMLElement>("[data-work-reveal]");
+      gsap.fromTo(
+        intro,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: { trigger: section, start: "top 78%", once: true },
+        }
+      );
+
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      };
+    });
+
+    mm.add("(max-width: 1023px)", () => {
+      const intro = section.querySelectorAll<HTMLElement>("[data-work-reveal]");
+      gsap.fromTo(
+        intro,
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.07,
+          ease: "power3.out",
+          scrollTrigger: { trigger: section, start: "top 82%", once: true },
+        }
+      );
+      const cards = section.querySelectorAll<HTMLElement>("[data-work-mobile-card]");
+      cards.forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 84%", once: true },
+          }
+        );
+      });
+      return () => {};
+    });
+
+    return () => mm.revert();
+  }, [count, prefersReducedMotion]);
+
+  const scrollToProject = (index: number) => {
+    const pin = pinRef.current;
+    const track = trackRef.current;
+    if (!pin || !track) return;
+    const st = ScrollTrigger.getAll().find((t) => t.trigger === pin);
+    const clamped = Math.max(0, Math.min(count - 1, index));
+    if (!st) {
+      const card = track.querySelectorAll<HTMLElement>("[data-work-slide]")[clamped];
+      card?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", inline: "start", block: "nearest" });
+      setActive(clamped);
+      return;
+    }
+    const progress = count <= 1 ? 0 : clamped / (count - 1);
+    const target = st.start + (st.end - st.start) * progress;
+    window.scrollTo({ top: target, behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
 
   return (
     <section
+      ref={sectionRef}
       id="work"
       data-brand-section="work"
-      className="relative border-t border-[rgba(192,192,192,0.16)] bg-[#060606] py-4 sm:py-5 lg:py-6"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      aria-labelledby="work-title"
+      className="work-showcase relative overflow-x-clip bg-[#090A0C] text-[#F2F0ED]"
     >
-      <div className="w-full px-5 sm:px-8 lg:px-10">
-        {/* Section Header */}
-        <div className="mb-5 border-b border-[rgba(192,192,192,0.16)] pb-4 sm:mb-6 sm:pb-5">
-          <div className="mb-5 inline-flex items-center gap-3">
-            <span className="crimson-beacon h-2.5 w-2.5 rounded-full" aria-hidden="true" />
-            <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.26em] text-[#C5C5C5]">
-              OUR PROJECTS
-            </span>
-          </div>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold leading-[0.94] tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl lg:text-5xl">
-              Our Projects
+      <div className="mx-auto w-full max-w-[1760px] px-5 pt-10 sm:px-8 sm:pt-12 lg:px-10 lg:pt-14 xl:px-12">
+        <div className="grid gap-8 border-b border-white/[0.1] pb-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(260px,0.45fr)] lg:items-end lg:pb-10">
+          <div>
+            <div data-work-reveal className="flex items-center gap-4">
+              <span aria-hidden="true" className="h-px w-8 bg-[#D92D45]" />
+              <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.26em] text-[#A7A9AE]">
+                Selected Work / 2026
+              </p>
+            </div>
+            <h2
+              id="work-title"
+              data-work-reveal
+              className="mt-7 max-w-[1080px] font-[family-name:var(--font-space-grotesk)] text-[clamp(2.2rem,5.2vw,5rem)] font-medium leading-[0.94] tracking-[-0.055em] text-[#F2F0ED]"
+            >
+              WE BUILD DIGITAL EXPERIENCES
+              <span className="block font-[family-name:var(--font-playfair)] font-normal italic text-[#C7C9CE]">
+                THAT MAKE AN IMPACT.
+              </span>
             </h2>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/projects/"
-                className="specular-sweep inline-flex items-center gap-2 border border-[rgba(245,245,245,0.28)] bg-[#101010] px-5 py-3 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] transition-colors hover:border-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
-              >
-                Explore more projects
-                <ArrowUpRight className="h-4 w-4 text-[#FF1724]" aria-hidden="true" />
-              </Link>
-              <button
-                type="button"
-                onClick={prev}
-                aria-label="Previous project"
-                className="specular-sweep inline-flex h-11 w-11 items-center justify-center border border-[rgba(245,245,245,0.22)] bg-[#101010] text-[#F5F5F5] transition-colors hover:border-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                onClick={next}
-                aria-label="Next project"
-                className="specular-sweep inline-flex h-11 w-11 items-center justify-center border border-[rgba(245,245,245,0.22)] bg-[#101010] text-[#F5F5F5] transition-colors hover:border-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
+          </div>
+          <div data-work-reveal className="lg:justify-self-end">
+            <p className="max-w-[380px] text-[14px] leading-7 text-[#A7A9AE] sm:text-[15px]">
+              A selection of digital products, websites, and experiences we&apos;ve designed and developed for ambitious businesses.
+            </p>
+            <p className="mt-6 hidden items-center gap-3 font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8E9197] lg:inline-flex">
+              <span>Scroll to explore our projects</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#D92D45]" aria-hidden="true" />
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-4 pb-2" data-work-reveal>
+          <div className="flex items-center gap-4">
+            <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium tracking-[0.16em] text-[#A7A9AE]">
+              <span className="text-[#F2F0ED]">{String(active + 1).padStart(2, "0")}</span>
+              <span className="mx-2 text-[#6F7278]">/</span>
+              <span>{String(count).padStart(2, "0")}</span>
+            </span>
+            <div className="h-px w-24 overflow-hidden bg-white/[0.12] sm:w-36">
+              <div ref={progressRef} className="h-full origin-left bg-[#D92D45]" style={{ transform: "scaleX(0.08)" }} />
             </div>
           </div>
-        </div>
-
-        {/* Slider Stage */}
-        <div className="relative overflow-hidden">
-          <AnimatePresence initial={false} custom={direction} mode="wait">
-            <motion.article
-              key={project.id}
-              custom={direction}
-              variants={variants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10"
-            >
-              {/* Media Panel */}
-              <div className="lg:col-span-7">
-                <div className="ambient-chrome-sweep relative overflow-hidden border border-[rgba(245,245,245,0.22)] bg-[#0B0B0B]">
-                  <div className="relative aspect-[16/9] w-full">
-                    {project.video ? (
-                      project.video.embed ? (
-                        <iframe
-                          src={project.video.src}
-                          title={`${project.name} project video`}
-                          className="h-full w-full"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
-                      ) : (
-                        <video
-                          ref={videoRef}
-                          src={project.video.src}
-                          poster={project.video.poster}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          className="h-full w-full object-cover"
-                        />
-                      )
-                    ) : project.image ? (
-                      <Image
-                        src={project.image.src}
-                        alt={project.image.alt}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 1024px) 100vw, 60vw"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1A0A0B] via-[#0B0B0B] to-[#050505]">
-                        <div className="engineering-grid absolute inset-0 opacity-30" />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 opacity-40"
-                          style={{
-                            background:
-                              "radial-gradient(circle at 50% 40%, rgba(255,23,36,0.22) 0%, transparent 60%)",
-                          }}
-                        />
-                        <div className="relative z-10 flex flex-col items-center gap-4 text-center">
-                          <Layers className="h-12 w-12 text-[#FF1724]" />
-                          <span className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold uppercase tracking-[0.18em] text-[#F5F5F5]">
-                            {project.name}
-                          </span>
-                          <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-[0.24em] text-[#7A7A7A]">
-                            {project.industry}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#060606]/80 to-transparent" />
-                  </div>
-
-                  {/* Media caption bar */}
-                  <div className="flex items-center justify-between gap-4 border-t border-[rgba(192,192,192,0.16)] bg-[#080808] px-5 py-3">
-                    <span className="crimson-gloss-text font-[family-name:var(--font-space-grotesk)] text-xs font-bold uppercase tracking-[0.22em]">
-                      {String(activeIndex + 1).padStart(2, "0")} {"//"} {project.industry}
-                    </span>
-                    <span className="text-xs text-[#7A7A7A]">
-                      {project.video ? "Live project video" : "Project showcase"}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Content Panel */}
-              <div className="flex flex-col justify-between lg:col-span-5">
-                <div>
-                  <h3 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[0.95] tracking-[-0.03em] text-chrome">
-                    {project.name}
-                  </h3>
-                  <p className="mt-4 font-[family-name:var(--font-space-grotesk)] text-lg font-medium text-[#C5C5C5]">
-                    {project.summary}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[#A1A1A1] sm:text-base">
-                    {project.description}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {project.verifiedTechnologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="border border-[rgba(192,192,192,0.2)] bg-[#101010] px-3 py-1.5 text-xs text-[#C5C5C5]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <ul className="mt-6 space-y-2">
-                    {project.scope.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2.5 text-sm text-[#F5F5F5]"
-                      >
-                        <span className="crimson-beacon h-1.5 w-1.5 rounded-full" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <a
-                    href={liveHref}
-                    {...(opensNewTab
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    aria-label={
-                      opensNewTab
-                        ? `Explore ${project.name} live in a new tab`
-                        : `Open the ${project.name} case study`
-                    }
-                    className="specular-sweep inline-flex items-center gap-2 border border-[rgba(245,245,245,0.28)] bg-[#101010] px-5 py-3 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] transition-colors hover:border-[#FF1724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
-                  >
-                    Explore Project
-                    <ArrowUpRight className="h-4 w-4 text-[#FF1724]" aria-hidden="true" />
-                  </a>
-                  <span className="text-xs text-[#7A7A7A]">
-                    {activeIndex + 1} / {count}
-                  </span>
-                </div>
-              </div>
-            </motion.article>
-          </AnimatePresence>
-        </div>
-
-        {/* Dots */}
-        <div className="mt-6 flex items-center justify-center gap-2">
-          {projects.map((p, i) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={`Go to ${p.name}`}
-              aria-current={i === activeIndex}
-              className={`h-1.5 transition-all duration-300 ${
-                i === activeIndex
-                  ? "w-10 bg-[#FF1724]"
-                  : "w-4 bg-[rgba(192,192,192,0.35)] hover:bg-[#C5C5C5]"
-              }`}
-            />
-          ))}
+          <div className="hidden items-center gap-2 sm:flex">
+            <button type="button" onClick={() => scrollToProject(active - 1)} aria-label="Previous project" className="inline-flex h-10 w-10 items-center justify-center border border-white/[0.18] text-[#F2F0ED] transition-colors hover:border-[#F2F0ED]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D92D45]">
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button type="button" onClick={() => scrollToProject(active + 1)} aria-label="Next project" className="inline-flex h-10 w-10 items-center justify-center border border-white/[0.18] text-[#F2F0ED] transition-colors hover:border-[#F2F0ED]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D92D45]">
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
 
+      {/* Desktop horizontal pinned track */}
+      {prefersReducedMotion ? null : (
+      <div ref={pinRef} className="hidden lg:block">
+        <div className="mx-auto max-w-[1760px] overflow-hidden px-10 xl:px-12">
+          <div ref={trackRef} className="flex gap-8 py-10 will-change-transform">
+            {projects.map((project, index) => (
+              <ProjectSlide key={project.id} project={project} index={index} />
+            ))}
+            <div className="flex min-h-[62vh] w-[32vw] min-w-[340px] max-w-[520px] shrink-0 items-end border-l border-white/[0.1] pl-10">
+              <div className="pb-8">
+                <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8E9197]">More work</p>
+                <p className="mt-5 max-w-[280px] font-[family-name:var(--font-playfair)] text-[2rem] leading-[1.1] tracking-[-0.02em] text-[#F2F0ED]">
+                  See the full project archive.
+                </p>
+                <Link href="/projects/" className="group mt-8 inline-flex items-center gap-3 border-b border-[#F2F0ED]/40 pb-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2F0ED] transition-colors hover:text-[#D92D45] hover:border-[#D92D45]">
+                  <span>View All Projects</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      )}
+
+      {/* Mobile / tablet vertical layout */}
+      <div className={prefersReducedMotion ? "mx-auto max-w-[1760px] px-5 pb-10 sm:px-8" : "mx-auto max-w-[1760px] px-5 pb-10 sm:px-8 lg:hidden"}>
+        <div className="space-y-12 pt-6">
+          {projects.map((project, index) => (
+            <MobileProjectCard key={project.id} project={project} index={index} />
+          ))}
+        </div>
+        <div className="mt-12 border-t border-white/[0.1] pt-8">
+          <Link href="/projects/" className="group inline-flex items-center gap-3 border-b border-[#F2F0ED]/40 pb-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2F0ED]">
+            <span>View All Projects</span>
+            <ArrowUpRight className="h-4 w-4 text-[#D92D45]" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
     </section>
+  );
+}
+
+function projectHref(project: ProjectItem) {
+  return project.liveUrl || `/projects/${project.id}/`;
+}
+function opensNewTab(project: ProjectItem) {
+  return Boolean(project.liveUrl);
+}
+
+function ProjectMedia({ project, priority }: { project: ProjectItem; priority?: boolean }) {
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111317]">
+      {project.video ? (
+        project.video.embed ? (
+          <iframe
+            src={project.video.src}
+            title={`${project.name} project video`}
+            className="h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
+        ) : (
+          <video
+            src={project.video.src}
+            poster={project.video.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover"
+            aria-label={project.video.alt || `${project.name} project video`}
+          />
+        )
+      ) : project.image ? (
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          fill
+          className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 58vw"
+          priority={priority}
+        />
+      ) : (
+        <div className="absolute inset-0 flex items-end bg-[linear-gradient(135deg,#1a1b1e_0%,#2a2b2f_100%)] p-8">
+          <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] uppercase tracking-[0.2em] text-[#D7D8DA]">{project.name}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProjectSlide({ project, index }: { project: ProjectItem; index: number }) {
+  const href = projectHref(project);
+  const external = opensNewTab(project);
+  const tags = (project.verifiedTechnologies.length ? project.verifiedTechnologies : project.scope).slice(0, 4);
+
+  return (
+    <article
+      data-work-slide
+      className="grid min-h-[68vh] w-[min(86vw,1280px)] shrink-0 grid-cols-12 items-end gap-8 border-t border-white/[0.1] pt-8"
+      aria-label={project.name}
+    >
+      <div className="col-span-7">
+        <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group block" aria-label={`Open ${project.name}`}>
+          <div className="overflow-hidden border border-white/[0.1] bg-[#111317]">
+            <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]">
+              <ProjectMedia project={project} priority={index === 0} />
+            </div>
+          </div>
+        </a>
+      </div>
+      <div className="col-span-5">
+        <ProjectMeta project={project} href={href} external={external} tags={tags} />
+      </div>
+    </article>
+  );
+}
+
+function ProjectMeta({ project, href, external, tags }: { project: ProjectItem; href: string; external: boolean; tags: string[] }) {
+  return (
+    <div className="flex h-full max-w-[520px] flex-col justify-end pb-2">
+      <div className="flex items-center gap-4">
+        <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold tracking-[0.18em] text-[#D92D45]">
+          {project.index || "00"}
+        </span>
+        <span aria-hidden="true" className="h-px w-8 bg-white/[0.2]" />
+        <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8E9197]">
+          {project.industry}
+        </span>
+      </div>
+      <h3 className="mt-5 font-[family-name:var(--font-space-grotesk)] text-[clamp(2rem,3.5vw,3.6rem)] font-medium leading-[0.95] tracking-[-0.05em] text-[#F2F0ED]">
+        {project.name}
+      </h3>
+      <p className="mt-5 max-w-[420px] text-[15px] leading-7 text-[#A7A9AE]">
+        {project.description}
+      </p>
+      <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
+        {tags.map((tag) => (
+          <span key={tag} className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-[0.14em] text-[#8E9197]">
+            {tag}
+          </span>
+        ))}
+      </div>
+      <a
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="group mt-8 inline-flex items-center gap-3 self-start border-b border-[#F2F0ED]/40 pb-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2F0ED] transition-colors duration-300 hover:border-[#D92D45] hover:text-[#D92D45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D92D45]"
+      >
+        <span>View Project</span>
+        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
+function MobileProjectCard({ project, index }: { project: ProjectItem; index: number }) {
+  const href = projectHref(project);
+  const external = opensNewTab(project);
+  const tags = (project.verifiedTechnologies.length ? project.verifiedTechnologies : project.scope).slice(0, 4);
+
+  return (
+    <article data-work-mobile-card className="border-t border-white/[0.1] pt-6" aria-label={project.name}>
+      <div className="mb-5 flex items-center gap-4">
+        <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold tracking-[0.18em] text-[#D92D45]">
+          {project.index || String(index + 1).padStart(2, "0")}
+        </span>
+        <span aria-hidden="true" className="h-px w-8 bg-white/[0.2]" />
+        <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8E9197]">
+          {project.industry}
+        </span>
+      </div>
+      <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group block" aria-label={`Open ${project.name}`}>
+        <div className="overflow-hidden border border-white/[0.1] bg-[#111317]">
+          <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]">
+            <ProjectMedia project={project} priority={index === 0} />
+          </div>
+        </div>
+      </a>
+      <h3 className="mt-5 font-[family-name:var(--font-space-grotesk)] text-[2rem] font-medium leading-[0.96] tracking-[-0.04em] text-[#F2F0ED] sm:text-[2.5rem]">
+        {project.name}
+      </h3>
+      <p className="mt-4 max-w-[680px] text-[14px] leading-7 text-[#A7A9AE] sm:text-[15px]">
+        {project.description}
+      </p>
+      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+        {tags.map((tag) => (
+          <span key={tag} className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-[0.14em] text-[#8E9197]">
+            {tag}
+          </span>
+        ))}
+      </div>
+      <a
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="group mt-7 inline-flex items-center gap-3 border-b border-[#F2F0ED]/40 pb-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2F0ED]"
+      >
+        <span>View Project</span>
+        <ArrowUpRight className="h-4 w-4 text-[#D92D45]" aria-hidden="true" />
+      </a>
+    </article>
   );
 }

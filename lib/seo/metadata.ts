@@ -7,18 +7,23 @@ export function absoluteUrl(path: string): string {
   return new URL(path, `${SITE_URL}/`).toString();
 }
 
+function withBrand(title: string): string {
+  return /softwdocs/i.test(title) ? title : `${title} | ${BRAND.name}`;
+}
+
 export function buildPageMetadata(page: SeoPage): Metadata {
   const isArticle = page.category === "insight";
+  const title = withBrand(page.title);
 
   return {
-    title: { absolute: page.title },
+    title: { absolute: title },
     description: page.description,
     keywords: buildKeywords(page),
     alternates: { canonical: page.path },
     openGraph: {
       type: isArticle ? "article" : "website",
       url: page.path,
-      title: page.title,
+      title,
       description: page.description,
       siteName: BRAND.name,
       locale: "en_US",
@@ -36,7 +41,7 @@ export function buildPageMetadata(page: SeoPage): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: page.title,
+      title,
       description: page.description,
       images: [page.person?.image ?? DEFAULT_SOCIAL_IMAGE],
     },

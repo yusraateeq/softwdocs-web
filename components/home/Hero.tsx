@@ -1,128 +1,115 @@
 "use client";
 
-import { ArrowRight, Check, CircleDot } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { useInquiry } from "@/components/animations/MotionProvider";
-import { HeroAuroraBackdrop } from "@/components/home/HeroAuroraBackdrop";
 
-const DELIVERY_STEPS = [
-  {
-    number: "01",
-    title: "Understand the work",
-    detail: "Goals, users, and constraints",
-  },
-  {
-    number: "02",
-    title: "Build the right slice",
-    detail: "A practical scope you can review",
-  },
-  {
-    number: "03",
-    title: "Deliver with confidence",
-    detail: "Tested, documented, and ready to grow",
-  },
-];
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const { openInquiry } = useInquiry();
+  const reduce = useReducedMotion() ?? false;
+
+  const fadeUp = (delay: number, y = 24) => ({
+    initial: reduce ? false : { opacity: 0, y },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, delay, ease: EASE },
+  });
 
   return (
     <section
       id="home"
       data-brand-section="hero"
-      className="home-hero relative flex min-h-[min(760px,100svh)] items-center overflow-hidden bg-obsidian px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-28 lg:px-10 lg:pt-24"
+      className="relative min-h-[100svh] overflow-hidden bg-[#050505] text-white"
     >
-      <HeroAuroraBackdrop />
-      <div aria-hidden="true" className="home-hero-scrim pointer-events-none absolute inset-0 z-[1]" />
+      {/* Background image */}
+      <div aria-hidden="true" className="absolute inset-0 origin-[center_40%] hero-background-zoom">
+        <Image
+          src="/hero.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[74%_42%] lg:scale-[1.04] lg:origin-[center_40%] lg:object-[62%_45%]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,5,0.92)_0%,rgba(5,5,5,0.78)_24%,rgba(5,5,5,0.46)_44%,rgba(5,5,5,0.16)_66%,rgba(5,5,5,0.24)_100%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,0.34)_0%,rgba(5,5,5,0.02)_20%,rgba(5,5,5,0.08)_58%,rgba(5,5,5,0.62)_100%)]" />
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[48%] bg-[radial-gradient(ellipse_60%_55%_at_72%_52%,rgba(242,13,50,0.16)_0%,rgba(242,13,50,0.05)_30%,transparent_70%)]" />
+      </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-        <div className="max-w-3xl">
-          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-chrome/20 bg-[#14171B]/90 px-3.5 py-2 text-[11px] font-semibold text-silver shadow-sm backdrop-blur-sm sm:text-xs">
-            <CircleDot className="h-4 w-4 text-crimson" aria-hidden="true" />
-            Software, AI &amp; cloud engineering
-          </div>
+      {/* Decorative elements */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2]">
+        <motion.svg
+          className="absolute right-[6%] top-[18%] h-[62%] w-[42%] max-w-[720px] origin-center"
+          viewBox="0 0 600 700"
+          fill="none"
+          animate={reduce ? { rotate: 0 } : { rotate: 360 }}
+          transition={reduce ? { duration: 0 } : { duration: 36, ease: "linear", repeat: Infinity }}
+        >
+          <path d="M40 560 C 120 620, 300 640, 430 520 C 560 400, 560 210, 430 120 C 320 45, 180 70, 110 170" stroke="#F20D32" strokeOpacity="0.55" strokeWidth="1.2" />
+          <path d="M90 520 C 150 560, 290 575, 395 475 C 500 375, 500 225, 400 150" stroke="#F20D32" strokeOpacity="0.18" strokeWidth="1" />
+        </motion.svg>
+        <div className="absolute left-[5.2%] top-[24%] hidden h-3 w-3 border border-[#F20D32]/60 md:block" />
+        <div className="absolute left-[7.1%] top-[31%] hidden h-2 w-2 bg-[#F20D32]/70 md:block" />
+        <div className="absolute left-[4.4%] bottom-[24%] hidden h-10 w-10 border border-white/10 md:block" />
+        <div className="absolute right-[10%] top-[24%] hidden h-14 w-14 border border-white/[0.07] lg:block" />
+        <div className="absolute right-[8%] bottom-[18%] hidden h-20 w-20 border border-white/[0.06] lg:block" />
+        <div className="absolute left-0 top-[18%] hidden h-px w-24 bg-gradient-to-r from-[#F20D32]/50 to-transparent lg:block" />
+      </div>
 
-          <h1 className="max-w-[20ch] font-display text-[clamp(2.3rem,4.8vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-chrome">
-            Software built around the way your business works.
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1760px] items-end px-5 pl-5 pb-11 pt-24 sm:px-8 sm:pl-6 lg:items-start lg:px-14 lg:pl-4 lg:pt-[clamp(9rem,18vh,11rem)] xl:px-16 xl:pl-5">
+        <div className="w-full max-w-[980px]">
+          <motion.div {...fadeUp(0.1, 14)} className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#F20D32] shadow-[0_0_0_4px_rgba(242,13,50,0.12)]" />
+            <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.24em] text-[#BDBDBD] sm:text-[12px]">
+              Software Engineering / Digital Systems
+            </p>
+          </motion.div>
+
+          <h1 className="mt-7 font-[family-name:var(--font-playfair)] text-[clamp(2.35rem,5vw,4.4rem)] font-medium leading-[1.08] tracking-[-0.04em] text-white">
+            <motion.span {...fadeUp(0.18, 18)} className="block">WE BUILD</motion.span>
+            <motion.span {...fadeUp(0.3, 18)} className="block italic text-[#F20D32]">Digital Systems</motion.span>
+            <motion.span {...fadeUp(0.42, 18)} className="block">THAT MOVE</motion.span>
+            <motion.span {...fadeUp(0.54, 18)} className="block sm:whitespace-nowrap">
+              BUSINESSES FORWARD
+              <motion.span
+                aria-hidden="true"
+                className="ml-3 inline-block h-[0.16em] w-[0.16em] translate-y-[-0.08em] rounded-full bg-[#F20D32] align-middle"
+                animate={reduce ? { scale: 1, opacity: 1 } : { scale: [1, 1.4, 1], opacity: [1, 0.65, 1] }}
+                transition={reduce ? { duration: 0 } : { duration: 1.6, ease: "easeInOut", repeat: Infinity }}
+              />
+            </motion.span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-sm leading-6 text-body sm:text-base sm:leading-7">
-            We design and build custom software, AI automation, and cloud systems
-            around your team&apos;s real needs—with clear scope, practical delivery,
-            and room to grow.
-          </p>
+          <motion.p
+            {...fadeUp(0.72, 22)}
+            className="mt-7 max-w-[640px] text-[15px] leading-6 text-[#BDBDBD] sm:text-[17px] sm:leading-6"
+          >
+            We design and engineer custom software, intelligent automation, and digital
+            experiences that help ambitious businesses operate smarter and grow faster.
+          </motion.p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button
-              variant="primary"
+          <motion.div {...fadeUp(0.86, 20)} className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <button
+              type="button"
               onClick={() => openInquiry()}
-              showArrow
-              className="px-6 py-3.5 text-sm"
+              className="group inline-flex items-center justify-center gap-3 rounded-md bg-[#F20D32] px-7 py-3.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-[background-color,transform,box-shadow] duration-300 hover:bg-[#d90b2c] hover:shadow-[0_12px_30px_-14px_rgba(242,13,50,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F20D32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505] active:translate-y-px"
             >
-              Talk to our team
-            </Button>
-            <Button
-              variant="secondary"
-              href="#work"
-              showArrow
-              className="px-6 py-3.5 text-sm"
-            >
-              View selected work
-            </Button>
-          </div>
+              <span>Let&apos;s Talk About Your Project</span>
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
 
-          <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-chrome/15 pt-5 text-xs text-body sm:text-sm">
-            <span className="inline-flex items-center gap-2">
-              <Check className="h-4 w-4 text-crimson" aria-hidden="true" />
-              Built for your workflow
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Check className="h-4 w-4 text-crimson" aria-hidden="true" />
-              Clear, staged delivery
-            </span>
-          </div>
+            <Link
+              href="/projects/"
+              className="group inline-flex items-center justify-center gap-3 rounded-md border border-[#4A4A4A] bg-transparent px-7 py-3.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-[border-color,color,background-color] duration-300 hover:border-[#F20D32]/70 hover:text-[#F20D32] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F20D32] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505]"
+            >
+              <span>Explore Our Work</span>
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </Link>
+          </motion.div>
+
         </div>
-
-        <aside
-          aria-label="Our delivery approach"
-          className="obsidian-panel relative mx-auto w-full max-w-lg p-5 sm:p-6"
-        >
-          <div className="flex items-start justify-between gap-5 border-b border-chrome/10 pb-4">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-silver sm:text-[11px]">
-                A clear path forward
-              </p>
-              <h2 className="mt-2 max-w-[19ch] font-display text-xl font-semibold leading-tight tracking-tight text-chrome sm:text-2xl">
-                From first brief to dependable software.
-              </h2>
-            </div>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-elevated text-crimson">
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </span>
-          </div>
-
-          <ol className="mt-1">
-            {DELIVERY_STEPS.map((step, index) => (
-              <li
-                key={step.number}
-                className={`flex gap-3.5 py-3.5 ${index < DELIVERY_STEPS.length - 1 ? "border-b border-chrome/10" : ""}`}
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-elevated text-[11px] font-bold text-crimson">
-                  {step.number}
-                </span>
-                <div>
-                  <h3 className="font-semibold text-chrome">{step.title}</h3>
-                  <p className="mt-0.5 text-xs leading-5 text-body sm:text-sm">{step.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <p className="mt-1 rounded-lg bg-elevated px-3.5 py-2.5 text-xs leading-5 text-body sm:text-sm">
-            No one-size-fits-all packages. The plan starts with your goals and
-            the systems you already use.
-          </p>
-        </aside>
       </div>
     </section>
   );
