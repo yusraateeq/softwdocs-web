@@ -3,6 +3,7 @@ import { TEAM_MEMBERS } from "@/data/site/team";
 import {
   BRAND,
   DEFAULT_SOCIAL_IMAGE,
+  OFFICE,
   getVerifiedContactEmail,
   getVerifiedSocialLinks,
   SITE_URL,
@@ -105,6 +106,14 @@ export function getStructuredData() {
     logo: `${SITE_URL}${BRAND.logoPath}`,
     image: `${SITE_URL}${DEFAULT_SOCIAL_IMAGE}`,
     description: BRAND.footerDescription,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "H# A900, Mohammadi Dera, 15 Malir 15 Flyover, Darakhshan Society",
+      addressLocality: "Karachi",
+      postalCode: "74000",
+      addressCountry: "PK",
+    },
+    telephone: OFFICE.phone,
     areaServed: "Worldwide",
     availableLanguage: ["en"],
     ...(founders.length > 0 ? { founder: founders } : {}),

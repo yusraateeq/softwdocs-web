@@ -22,6 +22,16 @@ export const BRAND = {
 
 export const DEFAULT_SOCIAL_IMAGE = "/images/architectural-obsidian-horizon.jpg";
 
+export const OFFICE = {
+  label: "SoftwDocs",
+  address: "H# A900, Mohammadi Dera, 15 Malir 15 Flyover, Darakhshan Society, Malir, Karachi, 74000, Pakistan",
+  phone: "+92 346 0630802",
+  phoneHref: "tel:+923460630802",
+  mapUrl: "https://www.google.com/maps/place/SoftwDocs",
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=SoftwDocs+Karachi&z=15&output=embed",
+} as const;
+
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
@@ -39,14 +49,16 @@ export type VerifiedSocialLink = {
 };
 
 /**
- * Only exposes verified external channels when explicitly configured via environment variables.
- * Never fabricates contact details or social profiles.
+ * Official SoftwDocs social channels. Env vars can override these defaults.
  */
 export function getVerifiedSocialLinks(): VerifiedSocialLink[] {
   const candidates: Array<{ label: string; href: string | undefined }> = [
-    { label: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL },
+    { label: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/company/softwdocs" },
+    { label: "X", href: process.env.NEXT_PUBLIC_X_URL || "https://x.com/softwdocs" },
+    { label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/softwdocs" },
+    { label: "Facebook", href: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/softwdocs/" },
+    { label: "Google Business", href: process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_URL || "https://www.google.com/maps/place/SoftwDocs" },
     { label: "GitHub", href: process.env.NEXT_PUBLIC_GITHUB_URL },
-    { label: "X", href: process.env.NEXT_PUBLIC_X_URL },
   ];
 
   return candidates.filter(

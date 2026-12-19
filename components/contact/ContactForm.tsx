@@ -14,6 +14,7 @@ export function ContactForm() {
   );
   const [challenge, setChallenge] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -54,14 +55,38 @@ export function ContactForm() {
     }
 
     setError(null);
-    setSubmitted(true);
+    setSubmitting(true);
 
     try {
-      await navigator.clipboard.writeText(formattedBrief);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    } catch {
-      setCopied(false);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          organization: organization.trim(),
+          selectedArea,
+          challenge: challenge.trim(),
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
+
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.error || "Could not send your message right now. Please try again.");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : "Could not send your message right now. Please try again.";
+      setError(message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -75,26 +100,35 @@ export function ContactForm() {
     }
   };
 
+  const resetForm = () => {
+    setName("");
+    setEmail("");
+    setOrganization("");
+    setSelectedArea(EXPERTISE_ITEMS[0]?.title ?? "Software Engineering");
+    setChallenge("");
+    setError(null);
+    setCopied(false);
+    setSubmitted(false);
+  };
+
   if (submitted) {
     return (
       <section
         aria-live="polite"
-        className="contact-form-surface rounded-2xl border border-[#FF1724]/30 bg-[#0c0e11] p-5 sm:p-8"
+        className="contact-form-surface border border-[#D92D45]/35 bg-[#111317] p-6 sm:p-8 lg:p-10"
       >
         <div className="flex items-center gap-2.5">
           <span className="crimson-beacon h-2 w-2 rounded-full" aria-hidden="true" />
           <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF1724]">
-            Brief Ready
+            Brief Sent
           </p>
         </div>
 
         <h2 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold text-[#F5F5F5]">
-          Your engineering brief is structured
+          Your engineering brief has been sent
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[#A1A1A1]">
-          {verifiedEmail
-            ? "Send it directly using your email client below, or copy the formatted brief to share through your preferred channel."
-            : "Your brief has been formatted and copied to your clipboard (if permitted) so you can paste it directly into your preferred channel."}
+          Thanks for reaching out. Your message was delivered to the SoftwDocs team and we&apos;ll review it shortly.
         </p>
 
         <pre className="mt-5 overflow-x-auto rounded-xl border border-white/10 bg-[#080808] p-4 text-xs leading-relaxed text-[#C5C5C5]">
@@ -105,10 +139,10 @@ export function ContactForm() {
           {mailtoHref && (
             <a
               href={mailtoHref}
-              className="cta-button cta-button--primary crimson-gloss-surface specular-sweep inline-flex items-center gap-2 rounded-sm border border-[#FF7A82]/45 px-5 py-3 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
+              className="inline-flex items-center gap-2 border border-white/15 bg-[#121212] px-4 py-3 text-xs font-semibold text-[#E4E4E4] transition-colors hover:border-[#FF1724]/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
             >
               <Mail aria-hidden="true" className="h-3.5 w-3.5" />
-              Send via email
+              Send a copy via email
             </a>
           )}
 
@@ -125,18 +159,18 @@ export function ContactForm() {
             ) : (
               <>
                 <Copy aria-hidden="true" className="h-3.5 w-3.5" />
-                Copy formatted brief
+                Copy brief
               </>
             )}
           </button>
 
           <button
             type="button"
-            onClick={() => setSubmitted(false)}
+            onClick={resetForm}
             className="inline-flex items-center gap-1.5 px-3 py-3 text-xs font-medium text-[#A1A1A1] transition-colors hover:text-white"
           >
             <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
-            Edit brief
+            Send another brief
           </button>
         </div>
       </section>
@@ -147,7 +181,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="contact-form-surface rounded-2xl border border-white/10 bg-[#0c0e11] p-5 sm:p-8"
+      className="contact-form-surface border border-[#25272D] bg-[#111317] p-6 sm:p-8 lg:p-10"
     >
       <div className="border-b border-white/[0.08] pb-5">
         <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF1724]">
@@ -274,13 +308,14 @@ export function ContactForm() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
           <p className="text-xs text-[#8A8A8A]">
-            No spam. Your brief stays structured for direct technical review.
+            No spam. Your brief goes directly to the SoftwDocs team.
           </p>
           <button
             type="submit"
-            className="cta-button cta-button--primary crimson-gloss-surface specular-sweep inline-flex items-center gap-2 rounded-sm border border-[#FF7A82]/45 px-6 py-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724]"
+            disabled={submitting}
+            className="cta-button cta-button--primary crimson-gloss-surface specular-sweep inline-flex items-center gap-2 rounded-sm border border-[#FF7A82]/45 px-6 py-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1724] disabled:cursor-not-allowed disabled:opacity-70"
           >
-            Prepare &amp; Submit Brief
+            {submitting ? "Sending..." : "Submit Brief"}
             <Send aria-hidden="true" className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -288,4 +323,3 @@ export function ContactForm() {
     </form>
   );
 }
-
