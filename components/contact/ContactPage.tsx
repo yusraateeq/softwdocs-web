@@ -259,13 +259,16 @@ export function ContactPage({ page }: { page: SeoPage }) {
                   <MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[#D92D45]" />
                   <span>{OFFICE.address}</span>
                 </a>
-                <a
-                  href={OFFICE.phoneHref}
-                  className="group flex items-center gap-3 text-[14px] text-[#A8AAAF] transition-colors hover:text-[#F2F0ED]"
-                >
-                  <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-[#D92D45]" />
-                  <span>{OFFICE.phone}</span>
-                </a>
+                {OFFICE.phones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="group flex items-center gap-3 text-[14px] text-[#A8AAAF] transition-colors hover:text-[#F2F0ED]"
+                  >
+                    <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-[#D92D45]" />
+                    <span>{phone.label}</span>
+                  </a>
+                ))}
               </div>
               <a
                 href={OFFICE.mapUrl}

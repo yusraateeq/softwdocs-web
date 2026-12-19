@@ -25,8 +25,10 @@ export const DEFAULT_SOCIAL_IMAGE = "/images/architectural-obsidian-horizon.jpg"
 export const OFFICE = {
   label: "SoftwDocs",
   address: "H# A900, Mohammadi Dera, 15 Malir 15 Flyover, Darakhshan Society, Malir, Karachi, 74000, Pakistan",
-  phone: "+92 346 0630802",
-  phoneHref: "tel:+923460630802",
+  phones: [
+    { label: "+92 371 2073654", href: "tel:+923712073654" },
+    { label: "+92 316 2166336", href: "tel:+923162166336" },
+  ],
   mapUrl: "https://www.google.com/maps/place/SoftwDocs",
   mapEmbedUrl:
     "https://www.google.com/maps?q=SoftwDocs+Karachi&z=15&output=embed",

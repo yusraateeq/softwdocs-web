@@ -113,7 +113,7 @@ export function getStructuredData() {
       postalCode: "74000",
       addressCountry: "PK",
     },
-    telephone: OFFICE.phone,
+    telephone: OFFICE.phones.map((p) => p.label).join(", "),
     areaServed: "Worldwide",
     availableLanguage: ["en"],
     ...(founders.length > 0 ? { founder: founders } : {}),
