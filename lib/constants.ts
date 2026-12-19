@@ -13,6 +13,9 @@ export const BRAND = {
   footerDescription:
     "SoftwDocs engineers software, intelligent systems, automation, and modern digital infrastructure for ambitious ideas and real-world challenges.",
   logoPath: "/logo.png",
+  // Tight, square version of the same mark (the raw logo has a lot of
+  // transparent padding). Used where the mark must stay legible when small.
+  markPath: "/logo-mark.png",
   logoWidth: 267,
   logoHeight: 267,
 } as const;

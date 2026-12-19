@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#08090b",
     icons: [
       {
-        src: "/logo.png",
+        src: "/icon.png",
         sizes: "267x267",
         type: "image/png",
       },

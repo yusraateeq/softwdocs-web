@@ -94,13 +94,13 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
             >
-              <div className="relative flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden">
+              <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden">
                 <Image
-                  src={BRAND.logoPath}
+                  src={BRAND.markPath}
                   alt="SoftwDocs logo"
-                  width={80}
-                  height={80}
-                  className="h-10 w-10 max-w-none shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
+                  width={96}
+                  height={96}
+                  className="h-16 w-16 max-w-none shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
                 />
               </div>
               <div>

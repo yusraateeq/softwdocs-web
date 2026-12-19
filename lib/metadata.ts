@@ -70,12 +70,9 @@ export const siteMetadata: Metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: "/icon.png", type: "image/png", sizes: "267x267" },
-      { url: "/logo.png", type: "image/png", sizes: "267x267" },
-    ],
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "267x267" }],
     shortcut: "/icon.png",
-    apple: [{ url: "/logo.png", type: "image/png", sizes: "267x267" }],
+    apple: [{ url: "/icon.png", type: "image/png", sizes: "267x267" }],
   },
 };
 
