@@ -215,7 +215,7 @@ export function Navbar({ projects = SELECTED_PROJECTS }: { projects?: ProjectIte
           Skip to main content
         </a>
 
-        <div data-scrolled={isScrolled ? "true" : "false"} data-nav-shell className="navbar-cinematic">
+        <div data-scrolled="true" data-nav-shell className="navbar-cinematic">
           <div className="mx-auto grid w-full max-w-[1760px] grid-cols-[auto_1fr_auto] items-end gap-6 px-5 sm:px-8 lg:px-10 xl:px-12">
             <Link
               href="/"

@@ -83,17 +83,14 @@ function TeamMember({
       <div
         className={`flex flex-col justify-center lg:col-span-6 ${reversed ? "lg:order-1 lg:pr-6" : "lg:order-2 lg:pl-6"}`}
       >
-        <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.26em] text-[#E21B35]">
-          {member.focusDiscipline}
+        <p className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold uppercase tracking-[0.22em] text-[#F2F0ED] sm:text-base">
+          {member.role.includes("|") ? member.role.split("|")[0].trim() : member.role}
         </p>
-        <h2 className="mt-4 font-display text-[clamp(2.2rem,4.8vw,4rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-[#F1F3F5]">
-          {member.name.split(" ").slice(0, -1).join(" ")}{" "}
-          <span className="block text-[#C7C9CE]">
-            {member.name.split(" ").slice(-1).join(" ")}
-          </span>
+        <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.8rem)] font-semibold leading-[1] tracking-[-0.04em] text-[#F1F3F5]">
+          {member.name}
         </h2>
-        <p className="mt-5 font-[family-name:var(--font-space-grotesk)] text-base font-medium tracking-wide text-[#C7C9CE] sm:text-lg">
-          {member.role}
+        <p className="mt-4 font-[family-name:var(--font-space-grotesk)] text-sm font-medium tracking-wide text-[#A8ADB5] sm:text-base">
+          {member.role.includes("|") ? member.role.split("|").slice(1).join("|").trim() : member.focusDiscipline}
         </p>
 
         <p className="mt-7 max-w-xl text-[15px] leading-8 text-[#A8ADB5] sm:text-base">

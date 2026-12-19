@@ -10,11 +10,111 @@ const SOURCE_LABEL = "FUJIFENIX developers page";
  */
 export const TEAM_MEMBERS: TeamProfile[] = [
   {
+    id: "syed-mujtaba-abbas",
+    name: "Syed Mujtaba Abbas",
+    role: "Founder & CEO | Full-Stack Developer, Agentic AI, Robotics AI",
+    hierarchyTier: "LEADERSHIP",
+    hierarchyLabel: "Founder & CEO",
+    focusDiscipline: "Agentic AI & Full-Stack Engineering",
+    highlights: [
+      "25+ shipped production systems across web and AI",
+      "Sanity CMS, WhatsApp Cloud API agents, LangGraph orchestration",
+      "Founder: AlphaMind, AlphaTech AI, SetupCI",
+    ],
+    summary:
+      "AI-focused full-stack developer and founder of AlphaMind, AlphaTech AI and SetupCI, with 25+ shipped production systems. Specialises in Next.js 16 and Sanity CMS e-commerce platforms, WhatsApp Cloud API agents, Playwright automation, FastAPI and Django backends and cloud delivery.",
+    location: "Karachi, Pakistan",
+    image: `${FUJIFENIX_DEVELOPERS_URL}/syed-mujtaba-abbas.jpg`,
+    portfolioUrl: "https://www.syedmujtabaabbas.xyz/",
+    sourceUrl: FUJIFENIX_DEVELOPERS_URL,
+    sourceLabel: SOURCE_LABEL,
+    education: [
+      "Superior University, Karachi",
+      "GIAIC — Governor Sindh Initiative for AI, Web 3.0 & Metaverse",
+    ],
+    organizations: ["AlphaMind", "AlphaTech AI", "SetupCI"],
+    skillGroups: [
+      {
+        label: "Frontend & mobile",
+        skills: [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "GSAP",
+          "Framer Motion",
+          "Three.js",
+          "React Native",
+        ],
+      },
+      {
+        label: "Content platforms",
+        skills: [
+          "Sanity Headless CMS",
+          "GROQ",
+          "Headless storefronts",
+          "Custom admin panels",
+        ],
+      },
+      {
+        label: "AI & agents",
+        skills: [
+          "OpenAI Agents SDK",
+          "Google Gemini API",
+          "OpenRouter",
+          "RAG systems",
+          "Realtime voice agents",
+          "Multi-agent orchestration",
+          "WhatsApp Cloud API",
+          "Meta webhooks",
+        ],
+      },
+      {
+        label: "Automation & backend",
+        skills: [
+          "Playwright",
+          "Google Maps lead scraping",
+          "Google Sheets CRM sync",
+          "Python",
+          "FastAPI",
+          "Django REST Framework",
+          "Node.js",
+          "Redis",
+          "PyPI packaging",
+        ],
+      },
+      {
+        label: "Cloud & delivery",
+        skills: [
+          "Docker",
+          "GitHub Actions",
+          "CI/CD",
+          "Vercel",
+          "Cloud deployment",
+        ],
+      },
+      {
+        label: "Specialist interests",
+        skills: [
+          "Technical SEO",
+          "Physical AI",
+          "Humanoid robotics",
+          "Embodied intelligence",
+        ],
+      },
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/syed-mujtaba-stack" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/mjsyed/" },
+      { label: "Instagram", href: "https://www.instagram.com/m.j_syed/" },
+    ],
+  },
+  {
     id: "yusra-ateeq",
     name: "Yusra Ateeq",
-    role: "Full-Stack Developer · Agentic AI · DevOps · WordPress Expert",
-    hierarchyTier: "ENGINEERING",
-    hierarchyLabel: "Full-Stack · AI · WordPress",
+    role: "Co-Founder & COO | Full-Stack Developer, Agentic AI, WordPress",
+    hierarchyTier: "LEADERSHIP",
+    hierarchyLabel: "Co-Founder & COO",
     focusDiscipline: "Full-Stack Development & Agentic AI",
     highlights: [
       "Full-stack TypeScript + React/Next.js platforms",
@@ -119,106 +219,6 @@ export const TEAM_MEMBERS: TeamProfile[] = [
       { label: "Instagram", href: "https://www.instagram.com/ateeq.yusra" },
     ],
   },
-  {
-    id: "syed-mujtaba-abbas",
-    name: "Syed Mujtaba Abbas",
-    role: "Full-Stack Developer · Agentic AI · DevOps · Robotics AI",
-    hierarchyTier: "ENGINEERING",
-    hierarchyLabel: "AI Systems · DevOps · Robotics",
-    focusDiscipline: "Agentic AI & Full-Stack Engineering",
-    highlights: [
-      "25+ shipped production systems across web and AI",
-      "Sanity CMS, WhatsApp Cloud API agents, LangGraph orchestration",
-      "Founder: AlphaMind, AlphaTech AI, SetupCI",
-    ],
-    summary:
-      "AI-focused full-stack developer and founder of AlphaMind, AlphaTech AI and SetupCI, with 25+ shipped production systems. Specialises in Next.js 16 and Sanity CMS e-commerce platforms, WhatsApp Cloud API agents, Playwright automation, FastAPI and Django backends and cloud delivery.",
-    location: "Karachi, Pakistan",
-    image: `${FUJIFENIX_DEVELOPERS_URL}/syed-mujtaba-abbas.jpg`,
-    portfolioUrl: "https://www.syedmujtabaabbas.xyz/",
-    sourceUrl: FUJIFENIX_DEVELOPERS_URL,
-    sourceLabel: SOURCE_LABEL,
-    education: [
-      "Superior University, Karachi",
-      "GIAIC — Governor Sindh Initiative for AI, Web 3.0 & Metaverse",
-    ],
-    organizations: ["AlphaMind", "AlphaTech AI", "SetupCI"],
-    skillGroups: [
-      {
-        label: "Frontend & mobile",
-        skills: [
-          "Next.js 16",
-          "React 19",
-          "TypeScript",
-          "Tailwind CSS v4",
-          "GSAP",
-          "Framer Motion",
-          "Three.js",
-          "React Native",
-        ],
-      },
-      {
-        label: "Content platforms",
-        skills: [
-          "Sanity Headless CMS",
-          "GROQ",
-          "Headless storefronts",
-          "Custom admin panels",
-        ],
-      },
-      {
-        label: "AI & agents",
-        skills: [
-          "OpenAI Agents SDK",
-          "Google Gemini API",
-          "OpenRouter",
-          "RAG systems",
-          "Realtime voice agents",
-          "Multi-agent orchestration",
-          "WhatsApp Cloud API",
-          "Meta webhooks",
-        ],
-      },
-      {
-        label: "Automation & backend",
-        skills: [
-          "Playwright",
-          "Google Maps lead scraping",
-          "Google Sheets CRM sync",
-          "Python",
-          "FastAPI",
-          "Django REST Framework",
-          "Node.js",
-          "Redis",
-          "PyPI packaging",
-        ],
-      },
-      {
-        label: "Cloud & delivery",
-        skills: [
-          "Docker",
-          "GitHub Actions",
-          "CI/CD",
-          "Vercel",
-          "Cloud deployment",
-        ],
-      },
-      {
-        label: "Specialist interests",
-        skills: [
-          "Technical SEO",
-          "Physical AI",
-          "Humanoid robotics",
-          "Embodied intelligence",
-        ],
-      },
-    ],
-    links: [
-      { label: "GitHub", href: "https://github.com/syed-mujtaba-stack" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/mjsyed/" },
-      { label: "Instagram", href: "https://www.instagram.com/m.j_syed/" },
-    ],
-  },
 ];
 
 export const OUR_TEAM_PAGE: SeoPage = definePage({  path: "/about/our-team/",
@@ -248,7 +248,7 @@ export const OUR_TEAM_PAGE: SeoPage = definePage({  path: "/about/our-team/",
     {
       question: "Who is on the SoftwDocs team?",
       answer:
-        "The team page profiles Yusra Ateeq, Full-Stack Developer, and Syed Mujtaba Abbas, AI-focused Full-Stack Engineer, with their published roles, core expertise and profile links.",
+        "The team page profiles Syed Mujtaba Abbas (Founder & CEO) and Yusra Ateeq (Co-Founder & COO), with their published roles, core expertise and profile links.",
     },
     {
       question: "What disciplines does the team cover?",
@@ -282,7 +282,7 @@ export const YUSRA_ATEEQ_PAGE: SeoPage = definePage({
   description:
     "Source-documented profile of Yusra Ateeq: Full-Stack Developer specialising in React, Next.js, AI integrations and WordPress, published on the FUJIFENIX developers page.",
   h1: "Yusra Ateeq — Full-Stack Developer & Agentic AI Engineer",
-  intent: "Review Yusra Ateeq's engineering profile",
+  intent: "Review Yusra Ateeq's profile",
   intro:
     "Yusra Ateeq is a full-stack developer with 2+ years across modern web technologies and AI-powered applications. This profile reproduces details published on the FUJIFENIX developers page.",
   blocks: [
@@ -323,7 +323,7 @@ export const YUSRA_ATEEQ_PAGE: SeoPage = definePage({
     },
   ],
   related: ["/about/our-team/", "/work/fujifenix/", "/about/our-expertise/", "/contact/"],
-  person: TEAM_MEMBERS[0],
+  person: TEAM_MEMBERS[1],
 });
 
 export const SYED_MUJTABA_PAGE: SeoPage = definePage({
@@ -333,7 +333,7 @@ export const SYED_MUJTABA_PAGE: SeoPage = definePage({
   description:
     "Source-documented profile of Syed Mujtaba Abbas: AI-focused full-stack developer and founder of AlphaMind and AlphaTech AI, published on the FUJIFENIX developers page.",
   h1: "Syed Mujtaba Abbas — AI-Focused Full-Stack Engineer",
-  intent: "Review Syed Mujtaba Abbas's engineering profile",
+  intent: "Review Syed Mujtaba Abbas's profile",
   intro:
     "Syed Mujtaba Abbas is an AI-focused full-stack developer and founder of AlphaMind, AlphaTech AI and SetupCI with 25+ shipped production systems. This profile reproduces details published on the FUJIFENIX developers page.",
   blocks: [
@@ -374,5 +374,5 @@ export const SYED_MUJTABA_PAGE: SeoPage = definePage({
     },
   ],
   related: ["/about/our-team/", "/work/fujifenix/", "/about/our-expertise/", "/contact/"],
-  person: TEAM_MEMBERS[1],
+  person: TEAM_MEMBERS[0],
 });
