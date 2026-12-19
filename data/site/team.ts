@@ -19,10 +19,10 @@ export const TEAM_MEMBERS: TeamProfile[] = [
     highlights: [
       "25+ shipped production systems across web and AI",
       "Sanity CMS, WhatsApp Cloud API agents, LangGraph orchestration",
-      "Founder: AlphaMind, AlphaTech AI, SetupCI",
+      "Founder: SoftwDocs, SetupCI",
     ],
     summary:
-      "AI-focused full-stack developer and founder of AlphaMind, AlphaTech AI and SetupCI, with 25+ shipped production systems. Specialises in Next.js 16 and Sanity CMS e-commerce platforms, WhatsApp Cloud API agents, Playwright automation, FastAPI and Django backends and cloud delivery.",
+      "AI-focused full-stack developer and founder of SoftwDocs and SetupCI, with 25+ shipped production systems. Specialises in Next.js 16 and Sanity CMS e-commerce platforms, WhatsApp Cloud API agents, Playwright automation, FastAPI and Django backends and cloud delivery.",
     location: "Karachi, Pakistan",
     image: `${FUJIFENIX_DEVELOPERS_URL}/syed-mujtaba-abbas.jpg`,
     portfolioUrl: "https://www.syedmujtabaabbas.xyz/",
@@ -32,7 +32,7 @@ export const TEAM_MEMBERS: TeamProfile[] = [
       "Superior University, Karachi",
       "GIAIC — Governor Sindh Initiative for AI, Web 3.0 & Metaverse",
     ],
-    organizations: ["AlphaMind", "AlphaTech AI", "SetupCI"],
+    organizations: ["SoftwDocs", "SetupCI"],
     skillGroups: [
       {
         label: "Frontend & mobile",
@@ -331,11 +331,11 @@ export const SYED_MUJTABA_PAGE: SeoPage = definePage({
   category: "company",
   title: "Syed Mujtaba Abbas | Full-Stack & Agentic AI Engineer — SoftwDocs",
   description:
-    "Source-documented profile of Syed Mujtaba Abbas: AI-focused full-stack developer and founder of AlphaMind and AlphaTech AI, published on the FUJIFENIX developers page.",
+    "Profile of Syed Mujtaba Abbas, Founder & CEO of SoftwDocs — AI-focused full-stack engineer.",
   h1: "Syed Mujtaba Abbas — AI-Focused Full-Stack Engineer",
   intent: "Review Syed Mujtaba Abbas's profile",
   intro:
-    "Syed Mujtaba Abbas is an AI-focused full-stack developer and founder of AlphaMind, AlphaTech AI and SetupCI with 25+ shipped production systems. This profile reproduces details published on the FUJIFENIX developers page.",
+    "Syed Mujtaba Abbas is an AI-focused full-stack developer and founder of SoftwDocs and SetupCI, with 25+ shipped production systems.",
   blocks: [
     {
       heading: "Engineering focus",
@@ -346,7 +346,7 @@ export const SYED_MUJTABA_PAGE: SeoPage = definePage({
     {
       heading: "Published background",
       paragraphs: [
-        "Founder of AlphaMind, AlphaTech AI and SetupCI. The source profile lists 25+ shipped production systems across web applications, AI agents, browser automation and cloud infrastructure. Education at Superior University, Karachi, and GIAIC — Governor Sindh Initiative for AI, Web 3.0 and Metaverse.",
+        "Founder of SoftwDocs and SetupCI. 25+ shipped production systems across web applications, AI agents, browser automation and cloud infrastructure. Education at Superior University, Karachi, and GIAIC — Governor Sindh Initiative for AI, Web 3.0 and Metaverse.",
       ],
     },
     {
