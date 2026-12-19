@@ -4,6 +4,9 @@ export const SITE_URL =
 
 export const BRAND = {
   name: "SoftwDocs",
+  // Genuine spelling/spacing variants of the same brand only. Never add a
+  // different company's name here just because it ranks for a similar query.
+  alternateNames: ["Softw Docs", "Softwdocs"],
   category: "Technology Engineering & Intelligent Systems",
   tagline:
     "Intelligent systems. Sophisticated software. Engineering without unnecessary limits.",

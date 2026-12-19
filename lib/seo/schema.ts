@@ -8,6 +8,22 @@ export interface Crumb {
   path: string;
 }
 
+/** Home-specific WebPage node that ties the homepage to the SoftwDocs entity. */
+export function homePageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/#webpage`,
+    url: `${SITE_URL}/`,
+    name: BRAND.name,
+    description:
+      "SoftwDocs is a global engineering company building custom software, Agentic AI systems, automation, cloud infrastructure and digital products.",
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
 function prettifySegment(segment: string): string {
   return segment
     .split("-")

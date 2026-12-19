@@ -86,8 +86,8 @@ export function Hero() {
             {...fadeUp(0.72, 22)}
             className="mt-7 max-w-[640px] text-[15px] leading-6 text-[#BDBDBD] sm:text-[17px] sm:leading-6"
           >
-            We design and engineer custom software, intelligent automation, and digital
-            experiences that help ambitious businesses operate smarter and grow faster.
+            At SoftwDocs, we design and engineer custom software, intelligent automation,
+            and digital experiences that help ambitious businesses operate smarter and grow faster.
           </motion.p>
 
           <motion.div {...fadeUp(0.86, 20)} className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">

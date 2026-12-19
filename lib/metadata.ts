@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TEAM_MEMBERS } from "@/data/site/team";
 import {
   BRAND,
   DEFAULT_SOCIAL_IMAGE,
@@ -69,8 +70,12 @@ export const siteMetadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }],
-    shortcut: "/favicon.ico",
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "267x267" },
+      { url: "/logo.png", type: "image/png", sizes: "267x267" },
+    ],
+    shortcut: "/icon.png",
+    apple: [{ url: "/logo.png", type: "image/png", sizes: "267x267" }],
   },
 };
 
@@ -78,17 +83,34 @@ export function getStructuredData() {
   const sameAs = getVerifiedSocialLinks().map((item) => item.href);
   const contactEmail = getVerifiedContactEmail();
 
+  const founders = TEAM_MEMBERS.filter((member) =>
+    /founder/i.test(member.role)
+  ).map((member) => ({
+    "@type": "Person",
+    "@id": `${SITE_URL}/about/our-team/${member.id}/#person`,
+    name: member.name,
+    jobTitle: member.role.split("|")[0].trim(),
+    url: `${SITE_URL}/about/our-team/${member.id}/`,
+    image: member.image,
+    sameAs: [
+      member.portfolioUrl,
+      ...member.links.map((link) => link.href),
+    ].filter(Boolean),
+  }));
+
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: BRAND.name,
+    alternateName: BRAND.alternateNames,
     url: SITE_URL,
     logo: `${SITE_URL}${BRAND.logoPath}`,
     image: `${SITE_URL}${DEFAULT_SOCIAL_IMAGE}`,
     description: BRAND.footerDescription,
     areaServed: "Worldwide",
     availableLanguage: ["en"],
+    ...(founders.length > 0 ? { founder: founders } : {}),
     knowsAbout: [
       "Software Engineering",
       "Custom Software Development",
@@ -121,6 +143,7 @@ export function getStructuredData() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: BRAND.name,
+    alternateName: BRAND.alternateNames,
     url: SITE_URL,
     description: BRAND.tagline,
     inLanguage: "en",
